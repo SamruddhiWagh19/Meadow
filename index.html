@@ -354,6 +354,28 @@ footer {
 
 .mobile-only { display:none; }
 
+/* Wellbeing layout: readable check-in form beside wider history panel */
+.wellbeing-grid {
+  display:grid;
+  grid-template-columns:minmax(280px,1fr) minmax(0,2fr);
+  align-items:stretch;
+  gap:17px;
+}
+.wellbeing-grid > .form-card,
+.wellbeing-grid > .card {
+  grid-column:auto;
+  width:100%;
+  min-width:0;
+}
+.wellbeing-grid form,
+.wellbeing-grid .field,
+.wellbeing-grid input,
+.wellbeing-grid select,
+.wellbeing-grid textarea {
+  min-width:0;
+  max-width:100%;
+}
+
 /* Money tracker */
 .form-card,.form-card form,.form-card .field,
 .form-card .field input,.form-card .field select,
@@ -770,6 +792,7 @@ body.vision-mode .vision-board { columns:4 230px; }
 }
 
 @media(max-width:850px) {
+  .wellbeing-grid { grid-template-columns:minmax(0,1fr); }
   body { background-attachment:scroll; background-position:center top; }
   .sidebar {
     inset:auto 0 0 0;
@@ -1689,7 +1712,7 @@ function compressImage(file) {
 /* WELLBEING */
 
 function wellbeingPage() {
-  return `<div class="grid">
+  return `<div class="grid wellbeing-grid">
     ${cardForm("Today's check-in",
       field("Date","date","date","",today())+
       selectField("Mood","mood",["😊 Good","🌷 Calm","🥹 Emotional","😴 Tired","🌧️ Low","✨ Excited"])+
