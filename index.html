@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,7 +54,6 @@ h1,h2,h3 {
 h1 { font-size:36px; margin:5px 0; }
 h2 { font-size:25px; margin:0 0 16px; }
 h3 { font-size:19px; margin:0 0 10px; }
-
 p { line-height:1.65; }
 
 .eyebrow {
@@ -65,10 +63,7 @@ p { line-height:1.65; }
   text-transform:uppercase;
 }
 
-.muted,.sub {
-  color:var(--muted);
-  font-size:13px;
-}
+.muted,.sub { color:var(--muted); font-size:13px; }
 
 .brand {
   font:500 43px 'Playfair Display',serif;
@@ -80,57 +75,72 @@ button.primary {
   background:var(--plum);
   color:white;
   border:0;
+  padding:12px 19px;
   border-radius:11px;
-  padding:12px 17px;
+  transition:.2s;
 }
+button.primary:hover { background:#80617a; }
 
 button.secondary {
-  background:rgba(255,255,255,.7);
+  background:var(--lavender);
   color:var(--plum);
-  border:1px solid var(--line);
-  border-radius:10px;
+  border:0;
   padding:10px 14px;
+  border-radius:10px;
 }
 
 button.danger {
-  background:#f7e5e7;
-  color:#9c6675;
-  border:1px solid #efd3d9;
-  border-radius:10px;
-  padding:9px 13px;
+  border:0;
+  background:#f6e3e5;
+  color:#985968;
+  border-radius:9px;
+  padding:8px 11px;
 }
-
-button:hover { filter:brightness(.98); transform:translateY(-1px); }
 
 input,textarea,select {
   width:100%;
-  padding:12px;
   border:1px solid var(--line);
-  background:rgba(255,255,255,.86);
   border-radius:10px;
+  background:#fffdfb;
+  padding:12px;
   color:var(--ink);
 }
 
-textarea { resize:vertical; min-height:100px; }
+textarea { min-height:105px; resize:vertical; }
 
 label {
   display:block;
   color:var(--muted);
   font-size:12px;
-  margin:0 0 6px;
+  margin-bottom:7px;
 }
 
-.field { margin-bottom:14px; min-width:0; }
-.field input,.field select,.field textarea { min-width:0; }
+.field { margin:14px 0; }
 
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:13px;
+.welcome {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:25px;
+  background:linear-gradient(rgba(48,30,47,.36),rgba(48,30,47,.48));
 }
 
-#app { min-height:100vh; }
+.welcome-card {
+  width:min(490px,100%);
+  background:var(--paper);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:25px;
+  padding:40px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(15px);
+}
+
+.welcome-card .intro {
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.welcome-card .primary { width:100%; margin-top:10px; }
 
 .layout { min-height:100vh; }
 
@@ -138,75 +148,93 @@ label {
   position:fixed;
   inset:0 auto 0 0;
   width:245px;
-  background:rgba(255,249,247,.94);
-  border:1px solid rgba(255,255,255,.7);
-  backdrop-filter:blur(18px);
-  padding:22px 16px;
   overflow-y:auto;
-  z-index:20;
+  background:rgba(255,248,247,.94);
+  backdrop-filter:blur(17px);
+  border-right:1px solid rgba(255,255,255,.6);
+  padding:25px 17px;
+  z-index:5;
 }
 
-.sidebar .brand { font-size:32px; }
-.brand-sub {
-  font:italic 12px 'Playfair Display',serif;
+.sidebar .brand { font-size:36px; margin:0 12px; }
+
+.tagline {
+  font:italic 13px 'Playfair Display',serif;
   color:var(--muted);
-  margin:0 0 25px 5px;
+  margin:0 12px 27px;
 }
 
 .nav-label {
-  font-size:9px;
+  font-size:10px;
   letter-spacing:2px;
-  color:#b49aa5;
-  margin:20px 9px 8px;
+  color:#b49da9;
+  margin:22px 12px 8px;
 }
 
-.nav-link {
+.nav {
   display:flex;
-  align-items:center;
   gap:12px;
+  align-items:center;
   width:100%;
-  padding:10px 12px;
-  margin:3px 0;
   border:0;
-  border-radius:10px;
   background:transparent;
-  color:#766a73;
+  color:#493444;
+  padding:11px 13px;
+  border-radius:10px;
   text-align:left;
-  font-size:13px;
+  margin:3px 0;
 }
 
-.nav-link.active {
-  background:#f0e2e8;
-  color:var(--plum);
-  font-weight:600;
+.nav:hover,.nav.active {
+  background:#eee1e9;
+  color:#382435;
 }
 
-.nav-link span:first-child {
-  width:15px;
+.nav-icon {
+  width:24px;
+  min-width:24px;
   text-align:center;
+  font-size:20px;
+  color:#55394f;
+  font-weight:700;
 }
 
 .main {
   margin-left:245px;
-  padding:28px 34px;
-  max-width:1700px;
+  padding:30px;
+  width:calc(100% - 245px);
+  max-width:1600px;
 }
 
 .topbar {
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   gap:15px;
-  background:rgba(255,249,247,.92);
-  border:1px solid rgba(255,255,255,.75);
-  border-radius:15px;
-  padding:18px 23px;
-  margin-bottom:20px;
-  backdrop-filter:blur(15px);
+  margin-bottom:25px;
+  background:rgba(255,249,247,.87);
+  padding:18px 22px;
+  border-radius:16px;
+  backdrop-filter:blur(12px);
 }
 
-.topbar h1 { font-size:29px; }
-.topbar .sub { margin:2px 0 0; }
+.topbar h1 { font-size:32px; }
+
+.card {
+  min-width:0;
+  background:var(--paper);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:17px;
+  padding:21px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+}
+
+.hero {
+  background:linear-gradient(120deg,rgba(245,220,222,.96),rgba(235,226,239,.95));
+  padding:28px;
+}
+.hero h2 { font-size:30px; }
 
 .grid {
   display:grid;
@@ -221,74 +249,92 @@ label {
 .s5 { grid-column:span 5; }
 .s4 { grid-column:span 4; }
 
-.card {
-  min-width:0;
-  padding:21px;
-  border:1px solid rgba(255,255,255,.8);
-  border-radius:17px;
-  background:rgba(255,249,247,.94);
-  box-shadow:var(--shadow);
-  backdrop-filter:blur(15px);
-}
-
-.card h2 { margin-bottom:14px; }
-
-.welcome-card {
-  background:linear-gradient(135deg,rgba(255,249,247,.96),rgba(242,224,233,.94));
-  padding:30px;
-}
-
 .stat {
-  font:500 27px 'Playfair Display',serif;
+  font:500 31px 'Playfair Display',serif;
   color:var(--plum);
+  margin:8px 0;
 }
 
-.stat-card {
-  background:rgba(255,249,247,.95);
-  border-radius:15px;
-  padding:17px;
-  border:1px solid rgba(255,255,255,.8);
-}
+.section { display:none; }
+.section.active { display:block; }
 
 .item {
   display:flex;
   justify-content:space-between;
-  align-items:flex-start;
+  align-items:center;
   gap:12px;
-  padding:13px 0;
+  padding:12px 0;
   border-bottom:1px solid var(--line);
 }
-
 .item:last-child { border-bottom:0; }
-.item-main { min-width:0; flex:1; }
-.item b { color:var(--plum); }
 .item small {
   display:block;
   color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
+  margin-top:5px;
 }
-.entry {
-  font-size:13px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  margin-top:6px;
+.item-main { min-width:0; flex:1; }
+.item-actions {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex:0 0 auto;
 }
+.item-actions button { flex:0 0 auto; }
+
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
 .empty {
   text-align:center;
   color:var(--muted);
-  padding:35px 15px;
   font-size:13px;
+  padding:25px 10px;
 }
 
-.form-card { min-width:0; }
-.form-card form { min-width:0; }
-.form-card .field { min-width:0; }
-.form-card .field input,
-.form-card .field select,
-.form-card .field textarea { min-width:0; }
+.progress {
+  height:7px;
+  background:#eee3e9;
+  border-radius:20px;
+  overflow:hidden;
+  margin:9px 0;
+}
+.progress span {
+  display:block;
+  height:100%;
+  background:var(--mauve);
+  border-radius:20px;
+}
 
-.card > .grid { min-width:0; }
+.entry {
+  white-space:pre-wrap;
+  line-height:1.7;
+  color:#6f5d69;
+  font-size:14px;
+  margin-top:9px;
+}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:13px;
+}
+.photo {
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:white;
+}
+.photo img {
+  display:block;
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+.photo-content { padding:11px; }
 
 .day-check {
   display:inline-flex;
@@ -308,10 +354,13 @@ footer {
 
 .mobile-only { display:none; }
 
-/* MONEY — full ledger layout */
+/* Money tracker */
+.form-card,.form-card form,.form-card .field,
+.form-card .field input,.form-card .field select,
+.form-card .field textarea,.grid > .card { min-width:0; }
 
-.money-entry { grid-column:span 4; }
-.money-ledger { grid-column:span 8; }
+.money-entry { grid-column:span 5; }
+.money-ledger { grid-column:span 7; }
 
 .money-table-wrap {
   width:100%;
@@ -367,7 +416,6 @@ footer {
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:0 14px;
 }
-
 .money-form-grid .wide { grid-column:1/-1; }
 
 .money-stat-grid {
@@ -384,7 +432,6 @@ footer {
   padding:18px;
   min-width:0;
 }
-
 .money-stat-card .stat {
   font-size:25px;
   overflow-wrap:anywhere;
@@ -398,28 +445,15 @@ footer {
   flex-wrap:wrap;
   margin-bottom:14px;
 }
-
 .money-toolbar input,.money-toolbar select { max-width:220px; }
+.money-note { font-size:11px; color:var(--muted); margin-top:10px; }
 
-.money-note {
-  font-size:11px;
-  color:var(--muted);
-  margin-top:10px;
-}
-
-/* VISION BOARD — dreamy scrapbook */
-
+/* Dreamy vision board */
 .vision-page { position:relative; }
-
 .vision-intro {
-  background:linear-gradient(135deg,rgba(255,248,248,.96),rgba(241,229,240,.94));
+  background:linear-gradient(135deg,rgba(255,248,248,.94),rgba(241,229,240,.92));
 }
-
-.vision-upload {
-  position:relative;
-  overflow:hidden;
-}
-
+.vision-upload { position:relative; overflow:hidden; }
 .vision-upload:before {
   content:"✧";
   position:absolute;
@@ -434,32 +468,17 @@ footer {
 .vision-board-card {
   position:relative;
   overflow:hidden;
-  background:
-    radial-gradient(circle at 10% 10%,rgba(255,255,255,.95),transparent 30%),
-    radial-gradient(circle at 90% 80%,rgba(234,214,230,.55),transparent 30%),
-    linear-gradient(145deg,rgba(255,250,249,.97),rgba(247,238,245,.96));
+  background:linear-gradient(145deg,rgba(255,250,249,.96),rgba(247,238,245,.95));
 }
-
-.vision-board-card:before,
-.vision-board-card:after {
+.vision-board-card:before,.vision-board-card:after {
   content:"✧";
   position:absolute;
   color:#c59aae;
   opacity:.45;
   pointer-events:none;
 }
-
-.vision-board-card:before {
-  right:25px;
-  top:15px;
-  font-size:28px;
-}
-
-.vision-board-card:after {
-  left:18px;
-  bottom:12px;
-  font-size:20px;
-}
+.vision-board-card:before { right:25px; top:15px; font-size:28px; }
+.vision-board-card:after { left:18px; bottom:12px; font-size:20px; }
 
 .vision-heading {
   display:flex;
@@ -468,14 +487,8 @@ footer {
   gap:15px;
   flex-wrap:wrap;
 }
-
 .vision-heading p { margin:4px 0 17px; }
-
-.vision-controls {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
+.vision-controls { display:flex; gap:8px; flex-wrap:wrap; }
 
 .vision-board {
   columns:3 220px;
@@ -496,15 +509,12 @@ footer {
   transform:rotate(var(--tilt, -.5deg));
   transition:transform .25s,box-shadow .25s;
 }
-
 .vision-tile:nth-child(3n+2) { --tilt:1.1deg; }
 .vision-tile:nth-child(3n) { --tilt:-1.2deg; }
-
 .vision-tile:hover {
   transform:translateY(-4px) rotate(0);
   box-shadow:0 15px 30px rgba(91,57,78,.17);
 }
-
 .vision-tile img {
   width:100%;
   height:auto;
@@ -514,45 +524,30 @@ footer {
   border-radius:3px;
   background:#f1e6eb;
 }
-
 .vision-tile-caption { padding:11px 3px 0; }
-
 .vision-tile-caption b {
   font:500 16px 'Playfair Display',serif;
   color:var(--plum);
 }
-
 .vision-tile-caption p {
   margin:5px 0 9px;
   font-size:11px;
   color:var(--muted);
 }
-
 .vision-tile-actions {
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:6px;
 }
-
-.vision-tile-actions button {
-  font-size:11px;
-  padding:6px 9px;
-}
-
+.vision-tile-actions button { font-size:11px; padding:6px 9px; }
 .vision-quote {
   text-align:center;
   color:#8d6d82;
   font:italic 17px 'Playfair Display',serif;
   padding:10px 15px 0;
 }
-
-.vision-empty {
-  text-align:center;
-  padding:55px 20px;
-  color:var(--muted);
-}
-
+.vision-empty { text-align:center; padding:55px 20px; color:var(--muted); }
 .vision-empty .sparkle {
   font:42px 'Playfair Display',serif;
   color:#c49aad;
@@ -572,32 +567,180 @@ footer {
   background:linear-gradient(145deg,rgba(255,249,248,.98),rgba(242,231,241,.98));
   backdrop-filter:blur(20px);
 }
-
 body.vision-mode { overflow:hidden; }
-
 body.vision-mode .sidebar,
 body.vision-mode .topbar,
-body.vision-mode footer {
-  display:none !important;
-}
-
+body.vision-mode footer { display:none !important; }
 body.vision-mode .main {
   margin:0 !important;
   padding:0 !important;
   width:100% !important;
   max-width:none !important;
 }
-
 body.vision-mode .vision-upload { display:none !important; }
 body.vision-mode .vision-board-card { min-height:100vh; }
 body.vision-mode .vision-board { columns:4 230px; }
-
 .vision-exit {
   position:fixed;
   z-index:60;
   top:16px;
   right:18px;
   box-shadow:0 5px 18px rgba(67,40,59,.15);
+}
+
+/* Weekly and monthly habits */
+.tracker-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+.tracker-scroll {
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.65);
+}
+.habit-table {
+  width:100%;
+  min-width:680px;
+  border-collapse:separate;
+  border-spacing:0;
+}
+.habit-table th,.habit-table td {
+  padding:10px 9px;
+  border-bottom:1px solid var(--line);
+  text-align:center;
+}
+.habit-table th:first-child,.habit-table td:first-child {
+  text-align:left;
+  min-width:190px;
+}
+.habit-table th {
+  font-size:12px;
+  color:var(--plum);
+  background:#f4e8ec;
+}
+.habit-table td:first-child { font-weight:600; }
+
+.habit-check {
+  appearance:none;
+  width:23px;
+  height:23px;
+  border:1px solid #cbb5c1;
+  border-radius:7px;
+  background:#fff;
+  cursor:pointer;
+  vertical-align:middle;
+  padding:0;
+}
+.habit-check:checked {
+  background:var(--plum);
+  border-color:var(--plum);
+}
+.habit-check:checked:after {
+  content:'✓';
+  display:block;
+  color:white;
+  font-weight:700;
+  line-height:21px;
+}
+.habit-day-0 { background:#d9e9f8; }
+.habit-day-1 { background:#d9eee2; }
+.habit-day-2 { background:#f8edc9; }
+.habit-day-3 { background:#f7dfd1; }
+.habit-day-4 { background:#f5dce8; }
+.habit-day-5 { background:#e8dff2; }
+.habit-day-6 { background:#dce4f7; }
+
+.month-grid {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(34px,1fr));
+  gap:5px;
+}
+.month-day {
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:7px 3px;
+  text-align:center;
+  min-height:58px;
+  font-size:11px;
+}
+.month-day strong { display:block; font-size:12px; }
+.month-day.done { background:#e2efe5; border-color:#b9d6c1; }
+.month-day.today { outline:2px solid var(--mauve); }
+
+.goal-type {
+  display:inline-block;
+  background:#eee1e9;
+  color:var(--plum);
+  border-radius:30px;
+  padding:4px 9px;
+  font-size:10px;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  margin:4px 0;
+}
+
+.custom-section-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.custom-section-card {
+  background:rgba(255,255,255,.62);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px;
+}
+.custom-section-card .section-symbol {
+  font-size:25px;
+  color:var(--plum);
+}
+.custom-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+}
+.custom-row:last-child { border-bottom:0; }
+
+.settings-module {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.settings-module:last-child { border-bottom:0; }
+.settings-module input { width:auto; }
+.settings-module label { margin:0; color:var(--ink); font-size:13px; }
+
+.custom-form {
+  display:grid;
+  grid-template-columns:1fr 100px;
+  gap:10px;
+  align-items:end;
+}
+.custom-form .field { margin:0; }
+
+.habit-progress {
+  height:8px;
+  background:#eee3e8;
+  border-radius:10px;
+  overflow:hidden;
+  margin:8px 0;
+}
+.habit-progress span {
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#b9879b,#80617a);
+  border-radius:10px;
 }
 
 @media(max-width:1000px) {
@@ -610,10 +753,7 @@ body.vision-mode .vision-board { columns:4 230px; }
 @media(max-width:600px) {
   .money-form-grid { grid-template-columns:1fr; }
   .money-form-grid .wide { grid-column:auto; }
-  .money-stat-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:9px;
-  }
+  .money-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
   .money-stat-card { padding:13px; }
   .money-stat-card .stat { font-size:21px; }
   .vision-board { columns:2 135px; column-gap:10px; }
@@ -631,13 +771,35 @@ body.vision-mode .vision-board { columns:4 230px; }
 
 @media(max-width:850px) {
   body { background-attachment:scroll; background-position:center top; }
-
   .sidebar {
     inset:auto 0 0 0;
     width:100%;
+    height:auto;
+    padding:7px 5px;
+    display:flex;
+    overflow-x:auto;
+    border-right:0;
+    border-top:1px solid var(--line);
+    gap:2px;
+  }
+  .sidebar .brand,.tagline,.nav-label { display:none; }
+  .nav {
+    flex:0 0 auto;
+    width:auto;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    padding:8px 11px;
+    margin:0;
+    font-size:10px;
+    text-align:center;
+  }
+  .nav-icon { width:auto; font-size:17px; }
+  .main {
+    margin:0;
+    width:100%;
     padding:16px 13px 95px;
   }
-
   .topbar { padding:15px; }
   .topbar h1 { font-size:25px; }
   .s8,.s7,.s6,.s5,.s4 { grid-column:span 12; }
@@ -651,39 +813,6 @@ body.vision-mode .vision-board { columns:4 230px; }
     to { opacity:1; transform:translateY(0); }
   }
 }
-
-/* Meadow — clearer, bolder sidebar icons */
-.sidebar nav svg,
-.sidebar .nav-item svg,
-.sidebar .nav-link svg,
-aside nav svg {
-    width: 19px !important;
-    height: 19px !important;
-    min-width: 19px;
-    stroke: #55394f !important;
-    stroke-width: 2.2px !important;
-    opacity: 1 !important;
-}
-
-.sidebar nav a,
-.sidebar nav button,
-.sidebar .nav-item,
-.sidebar .nav-link {
-    color: #493444 !important;
-}
-
-.sidebar nav a:hover,
-.sidebar nav button:hover,
-.sidebar .nav-item:hover,
-.sidebar .nav-link:hover {
-    color: #382435 !important;
-}
-
-.sidebar nav a svg,
-.sidebar nav button svg {
-    color: #55394f !important;
-}
-
 </style>
 </head>
 
@@ -710,13 +839,19 @@ function emptyData() {
     writing:[],
     money:[],
     recipes:[],
-    events:[]
+    events:[],
+    customSections:[],
+    hiddenPages:[]
   };
 }
 
 function loadData() {
   try {
-    return {...emptyData(),...JSON.parse(localStorage.getItem(STORAGE_KEY))};
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const result={...emptyData(),...(saved||{})};
+    result.customSections=Array.isArray(result.customSections)?result.customSections:[];
+    result.hiddenPages=Array.isArray(result.hiddenPages)?result.hiddenPages:[];
+    return result;
   } catch(e) {
     return emptyData();
   }
@@ -751,14 +886,15 @@ function dateText(date=today()) {
 function field(label,name,type="text",placeholder="",value="") {
   return `<div class="field">
     <label>${label}</label>
-    <input name="${name}" type="${type}" placeholder="${placeholder}" value="${value}" ${type==="number"?'min="0" step="0.01"':""}>
+    <input name="${name}" type="${type}" placeholder="${placeholder}"
+      value="${escapeHTML(value)}">
   </div>`;
 }
 
-function area(label,name,placeholder="") {
+function area(label,name,placeholder="",value="") {
   return `<div class="field">
     <label>${label}</label>
-    <textarea name="${name}" placeholder="${placeholder}"></textarea>
+    <textarea name="${name}" placeholder="${placeholder}">${escapeHTML(value)}</textarea>
   </div>`;
 }
 
@@ -772,119 +908,121 @@ function selectField(label,name,options) {
 }
 
 function read(form,name) {
-  return form.querySelector(`[name="${name}"]`)?.value?.trim()||"";
-}
-
-function cardForm(title,content,handler) {
-  return `<div class="card s4 form-card">
-    <h2>${title}</h2>
-    <form onsubmit="return false">
-      ${content}
-      <div class="actions">
-        <button class="primary" type="button" onclick="${handler}(this)">Save ♡</button>
-      </div>
-    </form>
-  </div>`;
+  return form.querySelector(`[name="${name}"]`)?.value?.trim() || "";
 }
 
 function showWelcome() {
   document.getElementById("app").innerHTML = `
-    <div style="min-height:100vh;display:grid;place-items:center;padding:20px">
-      <div class="card" style="width:min(540px,100%);padding:35px">
+    <div class="welcome">
+      <div class="welcome-card">
         <div class="eyebrow">A LITTLE SPACE TO GROW</div>
-        <div class="brand">Meadow</div>
-        <p class="sub">A gentle place for everything you're becoming.</p>
-        <form id="welcomeForm">
+        <h1 class="brand">Meadow</h1>
+        <p class="intro">
+          Your plans, dreams, memories and everyday rituals.
+          A little corner of the internet that belongs to you.
+        </p>
+        <form id="welcomeForm" onsubmit="return false">
           ${field("What should we call you?","name","text","Your name")}
           ${field("Birthday (optional)","birthday","date")}
-          ${selectField("What chapter of life are you in?","chapter",["College life","School life","Working life","A new beginning","Finding my way","Other"])}
-          ${area("What would you like to grow into?","intention","Your hopes, dreams and little intentions...")}
-          <button class="primary" type="submit">Enter Meadow ✧</button>
+          ${field("What chapter of life are you in?","chapter","text","College, new beginnings...")}
+          ${area("Your intention for this season","intention","What would you like Meadow to help you with?")}
+          <button class="primary" onclick="createProfile()">Enter Meadow →</button>
         </form>
+        <p class="muted">No account. No login. Your data stays in this browser.</p>
       </div>
     </div>`;
+}
 
-  document.getElementById("welcomeForm").onsubmit=e=>{
-    e.preventDefault();
-    const f=e.target;
-    const name=read(f,"name");
-    if(!name) return alert("Tell Meadow your name first.");
-    data.profile={
-      name,
-      birthday:read(f,"birthday"),
-      chapter:read(f,"chapter"),
-      intention:read(f,"intention")
-    };
-    saveData();
-    render();
+function createProfile() {
+  const form = document.getElementById("welcomeForm");
+  const name = read(form,"name");
+  if(!name) return alert("Please enter your name.");
+
+  data.profile = {
+    name,
+    birthday:read(form,"birthday"),
+    chapter:read(form,"chapter"),
+    intention:read(form,"intention")
   };
+  saveData();
+  render();
 }
 
 const navigation = [
   ["home","⌂","Home","YOUR SPACE"],
-  ["planner","▦","Planner","YOUR SPACE"],
-  ["goals","✧","Goals","YOUR SPACE"],
-  ["habits","♡","Habits","YOUR SPACE"],
-  ["journal","✎","Journal","YOUR SPACE"],
-  ["vision","▧","Vision board","YOUR SPACE"],
+  ["planner","▦","Planner"],
+  ["goals","✧","Goals"],
+  ["habits","♡","Habits"],
+  ["journal","✎","Journal"],
+  ["vision","▧","Vision board"],
   ["wellbeing","☼","Wellbeing","YOUR LIFE"],
-  ["academics","▫","Academics","YOUR LIFE"],
-  ["writing","✧","Writing","YOUR LIFE"],
-  ["kitchen","♧","Kitchen","YOUR LIFE"],
-  ["money","₹","Money","YOUR LIFE"],
+  ["study","⌑","Academics"],
+  ["writing","✧","Writing"],
+  ["recipes","♧","Kitchen"],
+  ["money","₹","Money"],
   ["events","✦","Events","MORE"],
-  ["settings","⚙","Settings","MORE"]
+  ["settings","⚙","Settings"]
 ];
 
-const pageTitles = {
-  home:"Your little corner",
+const titles={
+  home:"A fresh little start",
   planner:"Your planner",
-  goals:"Things you're growing towards",
-  habits:"Little things, every day",
-  journal:"A page for your thoughts",
+  goals:"Things you're growing toward",
+  habits:"Little things, often",
+  journal:"Your digital journal",
   vision:"A life you're dreaming of",
   wellbeing:"Take care of you",
-  academics:"Your study corner",
-  writing:"Your stories",
-  kitchen:"A little recipe book",
+  study:"Your study corner",
+  writing:"Stories in progress",
+  recipes:"The kitchen corner",
   money:"Your money corner",
   events:"Dates to remember",
-  settings:"Your Meadow"
+  settings:"Your settings"
 };
+
+function visibleNavigation() {
+  return navigation.filter(([id])=>id==="settings"||!data.hiddenPages.includes(id))
+    .concat(data.customSections.map(x=>["custom_"+x.id,x.icon||"✧",x.name,"YOUR SPACES"]));
+}
+
+function navigationHTML() {
+  let previous = "";
+  return visibleNavigation().map(([id,icon,label,group]) => {
+    let heading = group && group!==previous
+      ? `<div class="nav-label">${group}</div>` : "";
+    previous = group || previous;
+    return heading + `<button class="nav ${currentPage===id?"active":""}"
+      onclick="go('${id}')">
+      <span class="nav-icon">${icon}</span>${label}
+    </button>`;
+  }).join("");
+}
 
 function render() {
   if(currentPage!=="vision") {
     visionFullscreen=false;
     document.body.classList.remove("vision-mode");
   }
-
-  const app=document.getElementById("app");
   if(!data.profile) return showWelcome();
+  if(currentPage.startsWith("custom_")&&!data.customSections.some(x=>"custom_"+x.id===currentPage)) currentPage="home";
+  if(data.hiddenPages.includes(currentPage)) currentPage="home";
 
-  app.innerHTML=`
+  document.getElementById("app").innerHTML = `
     <div class="layout">
       <aside class="sidebar">
         <div class="brand">Meadow</div>
-        <div class="brand-sub">a little space to grow</div>
-        ${["YOUR SPACE","YOUR LIFE","MORE"].map(group=>`
-          <div class="nav-label">${group}</div>
-          ${navigation.filter(n=>n[3]===group).map(n=>`
-            <button class="nav-link ${currentPage===n[0]?"active":""}" onclick="go('${n[0]}')">
-              <span>${n[1]}</span><span>${n[2]}</span>
-            </button>`).join("")}
-        `).join("")}
+        <div class="tagline">a little space to grow</div>
+        ${navigationHTML()}
       </aside>
-
       <main class="main">
         <header class="topbar">
           <div>
             <div class="eyebrow">YOUR LITTLE CORNER</div>
-            <h1>${pageTitles[currentPage]}</h1>
+            <h1>${currentPage.startsWith("custom_")?escapeHTML(data.customSections.find(x=>"custom_"+x.id===currentPage)?.name||"Your space"):titles[currentPage]}</h1>
             <div class="sub">${dateText()}</div>
           </div>
           <div class="sub">Hello, ${escapeHTML(data.profile.name)} ♡</div>
         </header>
-
         ${renderPage()}
         <footer>Made slowly, with love. Welcome to Meadow ♡</footer>
       </main>
@@ -892,7 +1030,7 @@ function render() {
 }
 
 function go(page) {
-  currentPage=page;
+  currentPage = page;
   render();
 }
 
@@ -905,85 +1043,204 @@ function renderPage() {
     journal:journalPage,
     vision:visionPage,
     wellbeing:wellbeingPage,
-    academics:academicsPage,
+    study:studyPage,
     writing:writingPage,
-    kitchen:recipesPage,
+    recipes:recipesPage,
     money:moneyPage,
     events:eventsPage,
     settings:settingsPage
   };
-  return (pages[currentPage]||homePage)();
+  if(currentPage.startsWith("custom_")) return customSectionPage(currentPage.slice(7));
+  return pages[currentPage]();
+}
+
+function cardForm(title,content,handler) {
+  return `<div class="card form-card">
+    <h2>${title}</h2>
+    <form onsubmit="return false">
+      ${content}
+      <div class="actions">
+        <button class="primary" type="button" onclick="${handler}(this)">Save</button>
+      </div>
+    </form>
+  </div>`;
+}
+
+/* HABITS + GOALS + DASHBOARD */
+
+function habitScheduledOn(h,date) {
+  const d=new Date(date+"T12:00:00");
+  const days=Array.isArray(h.weekdays)?h.weekdays:[0,1,2,3,4,5,6];
+  return days.includes(d.getDay());
+}
+
+function habitDone(h,date) {
+  return !!(h.days&&h.days[date]);
+}
+
+function weekKey(date) {
+  const d=new Date(date+"T12:00:00");
+  const day=(d.getDay()+6)%7;
+  d.setDate(d.getDate()-day);
+  return d.toISOString().slice(0,10);
+}
+
+function currentGoals() {
+  const now=today();
+  return data.goals.filter(g=>{
+    if(g.type==="daily") return g.period===now;
+    if(g.type==="weekly") return g.period===weekKey(now);
+    if(g.type==="monthly") return g.period===now.slice(0,7);
+    return true;
+  });
+}
+
+function scheduledHabitTasks(date) {
+  return data.habits.filter(h=>habitScheduledOn(h,date)).map(h=>({
+    id:"habit_"+h.id+"_"+date,
+    title:h.title,
+    date,
+    done:habitDone(h,date),
+    habitId:h.id,
+    isHabit:true
+  }));
 }
 
 function homePage() {
-  const pending=data.tasks.filter(t=>!t.done).length;
-  const goals=data.goals.length;
-  const journal=data.journal.length;
-  const study=data.study.reduce((n,s)=>n+(Number(s.minutes)||0),0);
+  const date=today();
+  const manual=data.tasks.filter(t=>t.date===date);
+  const tasks=[...manual,...scheduledHabitTasks(date)];
+  const completed=tasks.filter(t=>t.done).length;
+  const goals=currentGoals();
+  const minutes=data.study.reduce((n,x)=>n+(Number(x.minutes)||0),0);
+
+  const customCards=data.customSections.map(x=>`
+    <div class="card custom-section-card">
+      <div class="section-symbol">${escapeHTML(x.icon||"✧")}</div>
+      <h3>${escapeHTML(x.name)}</h3>
+      <p class="sub">${x.items.length} saved activities</p>
+      <button class="secondary" onclick="go('custom_${x.id}')">Open space →</button>
+    </div>`).join("");
 
   return `<div class="grid">
-    <div class="card s12 welcome-card">
-      <div class="eyebrow">A NEW DAY, A NEW LITTLE BEGINNING</div>
-      <h2 style="font-size:29px">Hello, ${escapeHTML(data.profile.name)} ♡</h2>
-      <p>${escapeHTML(data.profile.intention||"You don't have to have everything figured out. Just begin where you are.")}</p>
-      <div class="actions">
-        <button class="primary" onclick="go('planner')">Plan my day →</button>
-        <button class="secondary" onclick="go('journal')">Write a little →</button>
-        <button class="secondary" onclick="go('vision')">Dream a little →</button>
-      </div>
+    <div class="card hero s12">
+      <div class="eyebrow">HELLO, ${escapeHTML(data.profile.name.toUpperCase())}</div>
+      <h2>Make room for the life you want.</h2>
+      <p>${escapeHTML(data.profile.intention||"You don't have to do everything today. One small step is enough.")}</p>
     </div>
 
     <div class="card s4">
-      <div class="eyebrow">TO DO</div>
-      <div class="stat">${pending}</div>
-      <div class="sub">Tasks waiting for you</div>
-    </div>
-    <div class="card s4">
-      <div class="eyebrow">YOUR GOALS</div>
-      <div class="stat">${goals}</div>
-      <div class="sub">Things you're growing towards</div>
-    </div>
-    <div class="card s4">
-      <div class="eyebrow">STUDY TIME</div>
-      <div class="stat">${study} min</div>
-      <div class="sub">Time you've invested</div>
+      <div class="sub">TODAY'S TASKS</div>
+      <div class="stat">${completed}/${tasks.length}</div>
+      <div class="sub">little things done</div>
     </div>
 
-    <div class="card s6">
-      <h2>A gentle reminder</h2>
-      <p style="font:italic 19px 'Playfair Display',serif;color:var(--plum)">
-        "You are allowed to grow slowly. Even flowers take their time."
-      </p>
+    <div class="card s4">
+      <div class="sub">ACTIVE GOALS</div>
+      <div class="stat">${goals.length}</div>
+      <div class="sub">for this day, week or month</div>
     </div>
-    <div class="card s6">
-      <h2>Your little progress</h2>
-      <p class="sub">${journal} journal entries · ${data.habits.length} habits · ${data.vision.length} dreams collected</p>
+
+    <div class="card s4">
+      <div class="sub">STUDY TIME</div>
+      <div class="stat">${minutes} min</div>
+      <div class="sub">time you've invested</div>
+    </div>
+
+    <div class="card s7">
+      <h2>Today's little list</h2>
+      ${tasks.length?tasks.map(t=>t.isHabit?`
+        <div class="item">
+          <div class="item-main">
+            <label style="display:flex;align-items:center;gap:10px">
+              <input type="checkbox" style="width:auto" ${t.done?"checked":""}
+                onchange="toggleHabit('${t.habitId}','${date}')">
+              <span>${escapeHTML(t.title)} <small>· Habit</small></span>
+            </label>
+          </div>
+          <button class="secondary" onclick="go('habits')">Tracker</button>
+        </div>`:taskHTML(t)).join(""):`
+        <div class="empty">Nothing planned yet. Add a task or habit ♡</div>`}
+      <button class="secondary" onclick="go('planner')">Open planner →</button>
+    </div>
+
+    <div class="card s5">
+      <h2>Goals in season</h2>
+      ${goals.length?goals.map(g=>`
+        <div class="item">
+          <div class="item-main">
+            <b>${escapeHTML(g.title)}</b>
+            <span class="goal-type">${escapeHTML(g.type||"long-term")}</span>
+            <div class="progress"><span style="width:${g.progress||0}%"></span></div>
+          </div>
+        </div>`).join(""):`
+        <div class="empty">Your current goals will appear here.</div>`}
       <button class="secondary" onclick="go('goals')">Visit your goals →</button>
+    </div>
+
+    <div class="card s12">
+      <h2>Your little spaces</h2>
+      <div class="custom-section-list">
+        ${customCards||`<p class="sub">Create your own hobby or interest space in Settings → Customise my Meadow.</p>`}
+      </div>
     </div>
   </div>`;
 }
 
+function taskHTML(t) {
+  return `<div class="item">
+    <div class="item-main">
+      <label style="display:flex;align-items:center;gap:10px">
+        <input type="checkbox" style="width:auto" ${t.done?"checked":""}
+          onchange="toggleTask('${t.id}')">
+        <span style="${t.done?"text-decoration:line-through":""}">${escapeHTML(t.title)}</span>
+      </label>
+    </div>
+    <button class="danger" onclick="removeItem('tasks','${t.id}')">×</button>
+  </div>`;
+}
+
 function plannerPage() {
-  const list=data.tasks.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  const scheduled=Array.from({length:14},(_,i)=>{
+    const d=new Date(today()+"T12:00:00");
+    d.setDate(d.getDate()+i);
+    return dateISO(d);
+  }).flatMap(d=>scheduledHabitTasks(d));
+
+  const combined=[
+    ...data.tasks.map(t=>({...t,kind:"task"})),
+    ...scheduled.map(t=>({...t,kind:"habit"}))
+  ].sort((a,b)=>a.date.localeCompare(b.date));
+
   return `<div class="grid">
     ${cardForm("Add a task",
       field("Task","title","text","What needs doing?")+
-      field("Date","date","date","",today())+
-      selectField("Priority","priority",["Gentle","Normal","Important"]),
+      field("Date","date","date","",today()),
       "addTask")}
+
     <div class="card s8">
-      <h2>Your tasks</h2>
-      ${list.length?list.map(t=>`
+      <h2>Your tasks & habits</h2>
+      <p class="sub">Your recurring habits appear here on their scheduled dates. Tick them here or in the habit tracker.</p>
+      ${combined.length?combined.map(t=>`
         <div class="item">
           <div class="item-main">
             <b>${escapeHTML(t.title)}</b>
-            <small>${dateText(t.date)} · ${escapeHTML(t.priority)}</small>
+            <small>${dateText(t.date)} ${t.kind==="habit"?"· Habit":""}</small>
           </div>
-          <div class="actions">
-            <button class="secondary" onclick="toggleTask('${t.id}')">${t.done?"Undo":"Done"}</button>
-            <button class="danger" onclick="removeItem('tasks','${t.id}')">×</button>
+          <div class="item-actions">
+            <input style="width:auto" type="checkbox" ${t.done?"checked":""}
+              onchange="${t.kind==="habit"?`toggleHabit('${t.habitId}','${t.date}')`:`toggleTask('${t.id}')`}">
+            ${t.kind==="task"?`<button class="danger" onclick="removeItem('tasks','${t.id}')">×</button>`:""}
           </div>
-        </div>`).join(""):`<div class="empty">A little space for your plans.</div>`}
+        </div>`).join(""):`
+        <div class="empty">Your planner is waiting for its first task or habit.</div>`}
+    </div>
+
+    <div class="card s12">
+      <h2>Weekly intention</h2>
+      <textarea id="weekly" placeholder="This week, I want to...">${escapeHTML(localStorage.getItem("meadow_weekly")||"")}</textarea>
+      <button class="primary" style="margin-top:10px"
+        onclick="localStorage.setItem('meadow_weekly',document.getElementById('weekly').value);alert('Saved ♡')">Save intention</button>
     </div>
   </div>`;
 }
@@ -992,10 +1249,7 @@ function addTask(button) {
   const f=button.closest("form");
   const title=read(f,"title");
   if(!title) return alert("Enter a task first.");
-  data.tasks.push({
-    id:uid(),title,date:read(f,"date")||today(),
-    priority:read(f,"priority"),done:false
-  });
+  data.tasks.push({id:uid(),title,date:read(f,"date")||today(),done:false});
   saveData();render();
 }
 
@@ -1007,28 +1261,31 @@ function toggleTask(id) {
 
 function goalsPage() {
   return `<div class="grid">
-    ${cardForm("Add a goal",
-      field("Goal","title","text","Something you want to work towards")+
-      selectField("Category","category",["Health","Academics","Personal growth","Writing","Money","Lifestyle","Other"])+
-      field("Target date","date","date")+
+    ${cardForm("Plant a new goal",
+      field("Goal","title","text","Something you want to work toward")+
+      selectField("Goal type","type",["Daily","Weekly","Monthly","Long-term"])+
+      selectField("Category","category",["Health","Academics","Personal growth","Fitness","Writing","Money","Lifestyle","Travel","Dance","Other"])+
+      field("Date / start date","date","date","",today())+
       area("Why does this matter to you?","why","Your reason..."),
       "addGoal")}
+
     <div class="card s8">
       <h2>Your goals</h2>
       ${data.goals.length?data.goals.map(g=>`
         <div class="item">
           <div class="item-main">
-            <b>${escapeHTML(g.title)}</b>
-            <small>${escapeHTML(g.category)} · ${g.date?dateText(g.date):"No deadline"}</small>
-            <p class="sub">${escapeHTML(g.why)}</p>
-            <div style="height:7px;background:#f0e4e9;border-radius:9px;overflow:hidden">
-              <div style="height:100%;width:${g.progress||0}%;background:var(--mauve)"></div>
+            <b>${escapeHTML(g.title)}</b><br>
+            <span class="goal-type">${escapeHTML(g.type||"Long-term")}</span>
+            <small>${escapeHTML(g.category||"Other")} · ${escapeHTML(g.period||g.date||"No period")}</small>
+            <div class="progress"><span style="width:${g.progress||0}%"></span></div>
+            <small>${g.progress||0}% complete · ${escapeHTML(g.why||"")}</small>
+            <div class="actions">
+              <button class="secondary" onclick="progressGoal('${g.id}')">+10% progress</button>
+              <button class="danger" onclick="removeItem('goals','${g.id}')">Delete</button>
             </div>
-            <small>${g.progress||0}% complete</small>
-            <button class="secondary" onclick="progressGoal('${g.id}')">Add progress</button>
           </div>
-          <button class="danger" onclick="removeItem('goals','${g.id}')">×</button>
-        </div>`).join(""):`<div class="empty">Your goals deserve a little space.</div>`}
+        </div>`).join(""):`
+        <div class="empty">Your goals will live here.</div>`}
     </div>
   </div>`;
 }
@@ -1036,78 +1293,245 @@ function goalsPage() {
 function addGoal(button) {
   const f=button.closest("form");
   const title=read(f,"title");
-  if(!title) return alert("Enter a goal.");
+  if(!title) return alert("Give your goal a name.");
+
+  const type=read(f,"type").toLowerCase();
+  const date=read(f,"date")||today();
+  const period=type==="daily"?date:
+    type==="weekly"?weekKey(date):
+    type==="monthly"?date.slice(0,7):date;
+
   data.goals.push({
-    id:uid(),title,category:read(f,"category"),
-    date:read(f,"date"),why:read(f,"why"),progress:0
+    id:uid(),title,type,period,date,
+    category:read(f,"category"),
+    why:read(f,"why"),
+    progress:0
   });
   saveData();render();
 }
 
 function progressGoal(id) {
   const g=data.goals.find(x=>x.id===id);
-  if(g) g.progress=Math.min(100,(Number(g.progress)||0)+10);
+  if(g) g.progress=Math.min(100,g.progress+10);
   saveData();render();
 }
 
+function weekKey(date) {
+  const d=new Date(date+"T12:00:00");
+  const day=(d.getDay()+6)%7;
+  d.setDate(d.getDate()-day);
+  return d.toISOString().slice(0,10);
+}
+
+/* WEEKLY / MONTHLY HABIT TRACKER */
+
+let habitView="week",habitWeekOffset=0,habitMonthOffset=0;
+
+function dateISO(d) {
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function weekDates(offset=0) {
+  const d=new Date();
+  d.setHours(12,0,0,0);
+  d.setDate(d.getDate()-((d.getDay()+6)%7)+offset*7);
+  return Array.from({length:7},(_,i)=>{
+    const x=new Date(d);
+    x.setDate(d.getDate()+i);
+    return dateISO(x);
+  });
+}
+
 function habitsPage() {
-  const day=today();
-  const todayHabits=data.habits.filter(h=>h.date===day);
+  const selected=document.getElementById("monthHabit")?.value;
+  if(selected) window.selectedMonthHabit=selected;
+
+  const dates=weekDates(habitWeekOffset);
+  const start=new Date(dates[0]+"T12:00:00");
+  const end=new Date(dates[6]+"T12:00:00");
+  const label=start.toLocaleDateString(undefined,{day:"numeric",month:"short"})+
+    " – "+end.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+
+  const habits=data.habits;
+  let view="";
+
+  if(habitView==="week") {
+    view=`<div class="tracker-toolbar">
+      <div>
+        <b>${label}</b>
+        <p class="sub">Tick each day as you complete your habit.</p>
+      </div>
+      <div class="actions">
+        <button class="secondary" onclick="changeHabitWeek(-1)">←</button>
+        <button class="secondary" onclick="habitWeekOffset=0;render()">This week</button>
+        <button class="secondary" onclick="changeHabitWeek(1)">→</button>
+      </div>
+    </div>
+
+    <div class="tracker-scroll">
+      <table class="habit-table">
+        <thead><tr>
+          <th>HABITS</th>
+          ${dates.map((d,i)=>`
+            <th class="habit-day-${i}">
+              ${["M","T","W","T","F","S","S"][i]}<br>
+              <small>${new Date(d+"T12:00:00").getDate()}</small>
+            </th>`).join("")}
+          <th>Done</th><th></th>
+        </tr></thead>
+        <tbody>
+          ${habits.map(h=>{
+            const count=dates.filter(d=>habitDone(h,d)).length;
+            return `<tr>
+              <td>${escapeHTML(h.title)}</td>
+              ${dates.map((d,i)=>`
+                <td class="habit-day-${i}">
+                  <input class="habit-check" type="checkbox"
+                    ${habitDone(h,d)?"checked":""}
+                    ${habitScheduledOn(h,d)?"":"disabled"}
+                    onchange="toggleHabit('${h.id}','${d}')"
+                    aria-label="${escapeHTML(h.title)} ${d}">
+                </td>`).join("")}
+              <td>${count}/7</td>
+              <td><button class="danger" onclick="removeItem('habits','${h.id}')">×</button></td>
+            </tr>`;
+          }).join("")||`<tr><td colspan="10" class="empty">Add your first habit to begin.</td></tr>`}
+        </tbody>
+      </table>
+    </div>`;
+  } else {
+    const base=new Date();
+    base.setDate(1);
+    base.setMonth(base.getMonth()+habitMonthOffset);
+    const year=base.getFullYear();
+    const month=base.getMonth();
+    const days=new Date(year,month+1,0).getDate();
+    const first=(new Date(year,month,1).getDay()+6)%7;
+
+    view=`<div class="tracker-toolbar">
+      <div>
+        <b>${base.toLocaleDateString(undefined,{month:"long",year:"numeric"})}</b>
+        <p class="sub">Choose a habit to see its monthly rhythm.</p>
+      </div>
+      <div class="actions">
+        <button class="secondary" onclick="changeHabitMonth(-1)">←</button>
+        <button class="secondary" onclick="habitMonthOffset=0;render()">This month</button>
+        <button class="secondary" onclick="changeHabitMonth(1)">→</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Habit</label>
+      <select id="monthHabit" onchange="render()">
+        ${habits.map(h=>`
+          <option value="${h.id}" ${h.id===(window.selectedMonthHabit||habits[0]?.id)?"selected":""}>
+            ${escapeHTML(h.title)}
+          </option>`).join("")}
+      </select>
+    </div>
+
+    <div class="month-grid">
+      ${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`
+        <div class="sub" style="text-align:center">${x}</div>`).join("")}
+      ${Array.from({length:first},()=>`<div></div>`).join("")}
+      ${Array.from({length:days},(_,i)=>{
+        const d=dateISO(new Date(year,month,i+1,12));
+        const h=habits.find(x=>x.id===(window.selectedMonthHabit||habits[0]?.id));
+        return `<div class="month-day ${h&&habitDone(h,d)?"done":""} ${d===today()?"today":""}">
+          <strong>${i+1}</strong>
+          ${h?`<input class="habit-check" type="checkbox"
+            ${habitDone(h,d)?"checked":""}
+            ${habitScheduledOn(h,d)?"":"disabled"}
+            onchange="toggleHabit('${h.id}','${d}')">`:""}
+        </div>`;
+      }).join("")}
+    </div>`;
+  }
+
   return `<div class="grid">
+    <div class="card s12">
+      <div class="tracker-toolbar">
+        <div>
+          <div class="eyebrow">YOUR LITTLE RHYTHMS</div>
+          <h2>Habit tracker</h2>
+          <p class="sub">Small things, repeated with care.</p>
+        </div>
+        <div class="actions">
+          <button class="${habitView==="week"?"primary":"secondary"}"
+            onclick="habitView='week';render()">Weekly view</button>
+          <button class="${habitView==="month"?"primary":"secondary"}"
+            onclick="habitView='month';render()">Monthly view</button>
+        </div>
+      </div>
+      ${view}
+    </div>
+
     ${cardForm("Add a habit",
-      field("Habit","title","text","Read, stretch, walk..."),
+      field("Habit name","title","text","e.g. Read for 20 minutes")+
+      selectField("Repeat","repeat",["Every day","Weekdays","Weekends"]),
       "addHabit")}
+
     <div class="card s8">
-      <h2>Today's little habits</h2>
-      ${data.habits.length?data.habits.slice().reverse().map(h=>`
+      <h2>Your habits</h2>
+      ${habits.length?habits.map(h=>`
         <div class="item">
           <div class="item-main">
             <b>${escapeHTML(h.title)}</b>
-            <small>${dateText(h.date)}</small>
+            <small>${(h.weekdays||[0,1,2,3,4,5,6]).length===7?"Every day":(h.weekdays||[]).length+" days per week"}</small>
           </div>
-          <button class="secondary" onclick="toggleHabit('${h.id}')">${h.done?"Done ♡":"Mark done"}</button>
-          <button class="danger" onclick="removeItem('habits','${h.id}')">×</button>
-        </div>`).join(""):`<div class="empty">Small habits make lovely beginnings.</div>`}
+          <button class="danger" onclick="removeItem('habits','${h.id}')">Remove</button>
+        </div>`).join(""):`
+        <div class="empty">Your habits will appear here.</div>`}
     </div>
   </div>`;
 }
 
+function changeHabitWeek(n) { habitWeekOffset+=n;render(); }
+function changeHabitMonth(n) { habitMonthOffset+=n;render(); }
+
 function addHabit(button) {
   const f=button.closest("form");
   const title=read(f,"title");
-  if(!title) return alert("Enter a habit.");
-  data.habits.push({id:uid(),title,date:today(),done:false});
+  if(!title) return alert("Enter a habit name.");
+  const repeat=read(f,"repeat");
+  const weekdays=repeat==="Weekdays"?[1,2,3,4,5]:
+    repeat==="Weekends"?[0,6]:[0,1,2,3,4,5,6];
+  data.habits.push({id:uid(),title,weekdays,days:{}});
   saveData();render();
 }
 
-function toggleHabit(id) {
+function toggleHabit(id,date=today()) {
   const h=data.habits.find(x=>x.id===id);
-  if(h) h.done=!h.done;
+  if(!h) return;
+  if(!h.days) h.days={};
+  h.days[date]=!h.days[date];
   saveData();render();
 }
+
+/* JOURNAL */
 
 function journalPage() {
   return `<div class="grid">
     ${cardForm("A new journal entry",
-      field("Title","title","text","A little moment")+
+      field("Title","title","text","A little memory...")+
       field("Date","date","date","",today())+
-      selectField("Mood","mood",["Happy","Calm","Grateful","Anxious","Sad","Excited","Tired","Reflective"])+
-      area("Your thoughts","body","Let it all out..."),
+      selectField("How are you feeling?","mood",["😊 Happy","🌷 Calm","🥹 Emotional","😴 Tired","🌧️ Low","✨ Excited","🤍 Grateful"])+
+      area("Write whatever is on your mind","body","Dear diary..."),
       "addJournal")}
+
     <div class="card s8">
       <h2>Your pages</h2>
       ${data.journal.length?data.journal.slice().reverse().map(j=>`
         <div class="item">
           <div class="item-main">
-            <b>${escapeHTML(j.title)}</b>
+            <b>${escapeHTML(j.title||"Untitled entry")}</b>
             <small>${dateText(j.date)} · ${escapeHTML(j.mood)}</small>
             <div class="entry">${escapeHTML(j.body)}</div>
+            <button class="secondary" onclick="editJournal('${j.id}')">Edit entry</button>
           </div>
-          <div>
-            <button class="secondary" onclick="editJournal('${j.id}')">Edit</button>
-            <button class="danger" onclick="removeItem('journal','${j.id}')">×</button>
-          </div>
-        </div>`).join(""):`<div class="empty">Your thoughts have a home here.</div>`}
+          <button class="danger" onclick="removeItem('journal','${j.id}')">Delete</button>
+        </div>`).join(""):`
+        <div class="empty">Your story starts with one page.</div>`}
     </div>
   </div>`;
 }
@@ -1115,8 +1539,11 @@ function journalPage() {
 function addJournal(button) {
   const f=button.closest("form");
   data.journal.push({
-    id:uid(),title:read(f,"title"),date:read(f,"date")||today(),
-    mood:read(f,"mood"),body:read(f,"body")
+    id:uid(),
+    title:read(f,"title"),
+    date:read(f,"date")||today(),
+    mood:read(f,"mood"),
+    body:read(f,"body")
   });
   saveData();render();
 }
@@ -1128,16 +1555,15 @@ function editJournal(id) {
   if(title===null) return;
   const body=prompt("Edit entry:",j.body);
   if(body===null) return;
-  j.title=title;j.body=body;
+  j.title=title;
+  j.body=body;
   saveData();render();
 }
 
-/* DREAMY VISION BOARD */
+/* VISION BOARD */
 
 function visionPage() {
-  const boardClass=visionFullscreen
-    ?"vision-board-card vision-fullscreen"
-    :"vision-board-card";
+  const boardClass=visionFullscreen?"vision-board-card vision-fullscreen":"vision-board-card";
 
   return `<div class="grid vision-page">
     <div class="card s12 vision-intro vision-upload">
@@ -1147,15 +1573,8 @@ function visionPage() {
 
       <form id="visionForm" onsubmit="return false">
         <div class="grid">
-          <div class="s6">
-            ${field("Caption","caption","text","What does this picture mean?")}
-          </div>
-          <div class="s6">
-            ${selectField("Category","category",[
-              "Health","Academics","Writing","Lifestyle","Travel",
-              "Dream home","Personal growth","Money","Dance","Other"
-            ])}
-          </div>
+          <div class="s6">${field("Caption","caption","text","What does this picture mean?")}</div>
+          <div class="s6">${selectField("Category","category",["Health","Academics","Writing","Lifestyle","Travel","Dream home","Personal growth","Money","Dance","Other"])}</div>
           <div class="s12 field">
             <label>Choose an image</label>
             <input type="file" name="image" accept="image/*">
@@ -1174,7 +1593,6 @@ function visionPage() {
           <h2>Your vision board</h2>
           <p class="sub">Dream freely. Begin gently. Keep becoming.</p>
         </div>
-
         <div class="vision-controls">
           <button class="secondary" onclick="toggleVisionFullscreen()">
             ${visionFullscreen?"Exit full screen ↙":"Open dream mode ⛶"}
@@ -1195,24 +1613,17 @@ function visionPage() {
                 <button class="danger" onclick="removeItem('vision','${v.id}')">Remove</button>
               </div>
             </div>
-          </article>`).join("")
-        :`
+          </article>`).join(""):`
           <div class="vision-empty">
             <div class="sparkle">✧</div>
             <h3>Your dreams are welcome here.</h3>
             <p>Add your first image and begin collecting little reminders of the life you want.</p>
-          </div>
-        `}
+          </div>`}
       </div>
-
-      <div class="vision-quote">
-        “Let the things you love remind you of where you're going.”
-      </div>
+      <div class="vision-quote">“Let the things you love remind you of where you're going.”</div>
     </div>
 
-    ${visionFullscreen?`
-      <button class="primary vision-exit" onclick="toggleVisionFullscreen()">Exit dream mode ✕</button>
-    `:""}
+    ${visionFullscreen?`<button class="primary vision-exit" onclick="toggleVisionFullscreen()">Exit dream mode ✕</button>`:""}
   </div>`;
 }
 
@@ -1225,95 +1636,82 @@ function toggleVisionFullscreen() {
 function editVision(id) {
   const item=data.vision.find(v=>v.id===id);
   if(!item) return;
-
   const caption=prompt("Caption:",item.caption||"");
   if(caption===null) return;
-
   const category=prompt("Category:",item.category||"");
   if(category===null) return;
-
   item.caption=caption.trim()||"A little inspiration";
   item.category=category.trim()||"A dream";
   saveData();render();
 }
 
-function compressImage(file) {
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-
-    reader.onload=()=>{
-      const img=new Image();
-
-      img.onload=()=>{
-        const max=1000;
-        const scale=Math.min(1,max/Math.max(img.width,img.height));
-        const canvas=document.createElement("canvas");
-
-        canvas.width=Math.round(img.width*scale);
-        canvas.height=Math.round(img.height*scale);
-
-        const ctx=canvas.getContext("2d");
-        ctx.drawImage(img,0,0,canvas.width,canvas.height);
-
-        resolve(canvas.toDataURL("image/jpeg",.78));
-      };
-
-      img.onerror=reject;
-      img.src=reader.result;
-    };
-
-    reader.onerror=reject;
-    reader.readAsDataURL(file);
-  });
-}
-
 async function addVision() {
   const f=document.getElementById("visionForm");
   const file=f.querySelector('[name="image"]').files[0];
-
   if(!file) return alert("Choose an image first.");
   if(!file.type.startsWith("image/")) return alert("Please choose an image.");
 
   try {
     const image=await compressImage(file);
-
     data.vision.push({
       id:uid(),
       caption:read(f,"caption")||"A little inspiration",
       category:read(f,"category"),
       image
     });
-
-    saveData();
-    render();
+    saveData();render();
   } catch(e) {
     alert("Couldn't load that image. Try another one.");
   }
+}
+
+function compressImage(file) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=reject;
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=reject;
+      img.onload=()=>{
+        const canvas=document.createElement("canvas");
+        const scale=Math.min(1,1000/Math.max(img.width,img.height));
+        canvas.width=img.width*scale;
+        canvas.height=img.height*scale;
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",.75));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 /* WELLBEING */
 
 function wellbeingPage() {
   return `<div class="grid">
-    ${cardForm("A little check-in",
+    ${cardForm("Today's check-in",
       field("Date","date","date","",today())+
-      selectField("Mood","mood",["Happy","Calm","Okay","Anxious","Sad","Tired","Excited"])+
-      selectField("Energy","energy",["Low","Medium","High"])+
-      selectField("Movement","movement",["Rest day","Walk","Stretching","Strength","Dance","Other"])+
-      selectField("Water","water",["Less than 1 litre","1–2 litres","2–3 litres","More than 3 litres"])+
-      area("A note to yourself","notes","How are you feeling?"),
+      selectField("Mood","mood",["😊 Good","🌷 Calm","🥹 Emotional","😴 Tired","🌧️ Low","✨ Excited"])+
+      selectField("Energy","energy",["Low","A little low","Okay","Good","Full of energy"])+
+      field("Movement today","movement","text","Walk, dance, stretch...")+
+      field("Hydration note","water","text","How did hydration go?")+
+      area("A note to yourself","note","How are you really doing?"),
       "addWellbeing")}
+
     <div class="card s8">
-      <h2>Your check-ins</h2>
+      <h2>Past check-ins</h2>
       ${data.wellbeing.length?data.wellbeing.slice().reverse().map(w=>`
         <div class="item">
           <div class="item-main">
-            <b>${dateText(w.date)} · ${escapeHTML(w.mood)}</b>
-            <small>Energy: ${escapeHTML(w.energy)} · Movement: ${escapeHTML(w.movement)} · Water: ${escapeHTML(w.water)}</small>
-            <div class="entry">${escapeHTML(w.notes)}</div>
+            <b>${escapeHTML(w.mood)} · ${escapeHTML(w.energy)}</b>
+            <small>${dateText(w.date)} · ${escapeHTML(w.movement)}</small>
+            <small>Hydration: ${escapeHTML(w.water)}</small>
+            <div class="entry">${escapeHTML(w.note)}</div>
           </div>
           <button class="danger" onclick="removeItem('wellbeing','${w.id}')">×</button>
-        </div>`).join(""):`<div class="empty">A gentle check-in can help you notice how you're doing.</div>`}
+        </div>`).join(""):`
+        <div class="empty">Your check-ins will appear here.</div>`}
     </div>
   </div>`;
 }
@@ -1321,31 +1719,34 @@ function wellbeingPage() {
 function addWellbeing(button) {
   const f=button.closest("form");
   data.wellbeing.push({
-    id:uid(),date:read(f,"date")||today(),
-    mood:read(f,"mood"),energy:read(f,"energy"),
-    movement:read(f,"movement"),water:read(f,"water"),
-    notes:read(f,"notes")
+    id:uid(),
+    date:read(f,"date")||today(),
+    mood:read(f,"mood"),
+    energy:read(f,"energy"),
+    movement:read(f,"movement"),
+    water:read(f,"water"),
+    note:read(f,"note")
   });
   saveData();render();
 }
 
 /* ACADEMICS */
 
-function academicsPage() {
+function studyPage() {
   const total=data.study.reduce((n,s)=>n+(Number(s.minutes)||0),0);
 
   return `<div class="grid">
     ${cardForm("Log a study session",
       field("Subject / topic","topic","text","What did you study?")+
-      field("Minutes studied","minutes","number","45")+
       field("Date","date","date","",today())+
-      area("Notes","notes","What did you cover?"),
+      field("Minutes studied","minutes","number","e.g. 45")+
+      area("Notes","notes","What did you learn?"),
       "addStudy")}
+
     <div class="card s8">
-      <div class="eyebrow">YOUR STUDY HOURS</div>
+      <h2>Study history</h2>
       <div class="stat">${total} min</div>
       <div class="sub">Total time recorded</div>
-      <h2 style="margin-top:20px">Study history</h2>
       ${data.study.slice().reverse().map(s=>`
         <div class="item">
           <div class="item-main">
@@ -1354,7 +1755,8 @@ function academicsPage() {
             <div class="entry">${escapeHTML(s.notes)}</div>
           </div>
           <button class="danger" onclick="removeItem('study','${s.id}')">×</button>
-        </div>`).join("")||`<div class="empty">Your first study session is waiting.</div>`}
+        </div>`).join("")||`
+        <div class="empty">Your first study session is waiting.</div>`}
     </div>
   </div>`;
 }
@@ -1363,17 +1765,13 @@ function addStudy(button) {
   const f=button.closest("form");
   const topic=read(f,"topic");
   const minutes=Number(read(f,"minutes"));
-
-  if(!topic||!minutes||minutes<1) {
-    return alert("Enter a topic and a valid number of minutes.");
-  }
+  if(!topic||!minutes||minutes<1) return alert("Enter a topic and a valid number of minutes.");
 
   data.study.push({
     id:uid(),topic,minutes,
     date:read(f,"date")||today(),
     notes:read(f,"notes")
   });
-
   saveData();render();
 }
 
@@ -1387,6 +1785,7 @@ function writingPage() {
       field("Current word count","words","number","0")+
       area("Notes","notes","Next steps, ideas, reminders..."),
       "addWriting")}
+
     <div class="card s8">
       <h2>Your stories</h2>
       ${data.writing.length?data.writing.map(w=>`
@@ -1397,8 +1796,8 @@ function writingPage() {
             <div class="entry">${escapeHTML(w.notes)}</div>
           </div>
           <button class="danger" onclick="removeItem('writing','${w.id}')">×</button>
-        </div>`).join("")
-      :`<div class="empty">Every book begins as an idea.</div>`}
+        </div>`).join(""):`
+        <div class="empty">Every book begins as an idea.</div>`}
     </div>
   </div>`;
 }
@@ -1413,7 +1812,6 @@ function addWriting(button) {
     words:Number(read(f,"words"))||0,
     notes:read(f,"notes")
   });
-
   saveData();render();
 }
 
@@ -1426,6 +1824,7 @@ function recipesPage() {
       area("Ingredients","ingredients","List the ingredients")+
       area("Method / notes","notes","How do you make it?"),
       "addRecipe")}
+
     <div class="card s8">
       <h2>Your recipe book</h2>
       ${data.recipes.length?data.recipes.map(r=>`
@@ -1436,8 +1835,8 @@ function recipesPage() {
             <div class="entry">${escapeHTML(r.notes)}</div>
           </div>
           <button class="danger" onclick="removeItem('recipes','${r.id}')">×</button>
-        </div>`).join("")
-      :`<div class="empty">Save recipes you want to try.</div>`}
+        </div>`).join(""):`
+        <div class="empty">Save recipes you want to try.</div>`}
     </div>
   </div>`;
 }
@@ -1452,18 +1851,16 @@ function addRecipe(button) {
     ingredients:read(f,"ingredients"),
     notes:read(f,"notes")
   });
-
   saveData();render();
 }
 
-/* MONEY — LEDGER */
+/* MONEY TRACKER */
 
 function moneyEntries() {
   return data.money.map(m=>{
     if(m.credit!==undefined || m.debit!==undefined || m.investment!==undefined) return m;
 
     const amount=Number(m.amount)||0;
-
     return {
       ...m,
       expenses:m.title||"",
@@ -1478,20 +1875,16 @@ function moneyEntries() {
 
 function moneyLedgerRows() {
   let balance=0;
-
   const sorted=moneyEntries().slice().sort((a,b)=>
     (a.date||"").localeCompare(b.date||"") ||
     String(a.id).localeCompare(String(b.id))
   );
-
   const balances={};
 
   sorted.forEach(m=>{
-    balance +=
-      (Number(m.credit)||0) -
+    balance += (Number(m.credit)||0) -
       (Number(m.debit)||0) -
       (Number(m.investment)||0);
-
     balances[m.id]=balance;
   });
 
@@ -1500,7 +1893,6 @@ function moneyLedgerRows() {
 
 function moneyPage() {
   const {sorted,balances,balance}=moneyLedgerRows();
-
   const totalCredit=sorted.reduce((n,m)=>n+(Number(m.credit)||0),0);
   const totalDebit=sorted.reduce((n,m)=>n+(Number(m.debit)||0),0);
   const totalInvested=sorted.reduce((n,m)=>n+(Number(m.investment)||0),0);
@@ -1513,163 +1905,131 @@ function moneyPage() {
   const rows=sorted.slice().reverse();
 
   return `
-  <div class="money-stat-grid">
-    <div class="money-stat-card">
-      <div class="sub">TOTAL CREDIT</div>
-      <div class="stat">₹${totalCredit.toFixed(2)}</div>
-    </div>
-    <div class="money-stat-card">
-      <div class="sub">TOTAL DEBIT</div>
-      <div class="stat">₹${totalDebit.toFixed(2)}</div>
-    </div>
-    <div class="money-stat-card">
-      <div class="sub">INVESTED</div>
-      <div class="stat">₹${totalInvested.toFixed(2)}</div>
-    </div>
-    <div class="money-stat-card">
-      <div class="sub">CURRENT BALANCE</div>
-      <div class="stat">₹${balance.toFixed(2)}</div>
-    </div>
-  </div>
-
-  <div class="grid">
-    <div class="card money-entry">
-      <div class="eyebrow">MONEY JOURNAL</div>
-      <h2>Add a transaction</h2>
-
-      <form id="moneyForm" onsubmit="return false">
-        <div class="money-form-grid">
-          <div class="wide">
-            ${field("Date","date","date","",today())}
-          </div>
-
-          <div class="wide">
-            ${field("Expenses / description","expenses","text","What was this transaction for?")}
-          </div>
-
-          ${field("Amount credit (₹)","credit","number","0")}
-          ${field("Amount debit (₹)","debit","number","0")}
-
-          <div class="wide">
-            ${field("Investments (₹)","investment","number","0")}
-          </div>
-
-          <div class="wide">
-            ${selectField("Mode of transactions","mode",moneyOptions)}
-          </div>
-
-          <div class="wide">
-            ${area("Remarks","remarks","Optional notes or details...")}
-          </div>
-        </div>
-
-        <div class="actions">
-          <button class="primary" type="button" onclick="addMoney(this)">Save transaction ♡</button>
-        </div>
-      </form>
-
-      <p class="money-note">
-        Enter a value in credit, debit or investments.
-        Investments are treated as money allocated out of your available balance.
-      </p>
+    <div class="money-stat-grid">
+      <div class="money-stat-card">
+        <div class="sub">TOTAL CREDIT</div>
+        <div class="stat">₹${totalCredit.toFixed(2)}</div>
+      </div>
+      <div class="money-stat-card">
+        <div class="sub">TOTAL DEBIT</div>
+        <div class="stat">₹${totalDebit.toFixed(2)}</div>
+      </div>
+      <div class="money-stat-card">
+        <div class="sub">INVESTED</div>
+        <div class="stat">₹${totalInvested.toFixed(2)}</div>
+      </div>
+      <div class="money-stat-card">
+        <div class="sub">CURRENT BALANCE</div>
+        <div class="stat">₹${balance.toFixed(2)}</div>
+      </div>
     </div>
 
-    <div class="card money-ledger">
-      <div class="money-toolbar">
-        <div>
-          <div class="eyebrow">YOUR RECORDS</div>
-          <h2 style="margin:3px 0">Money ledger</h2>
-        </div>
+    <div class="grid">
+      <div class="card money-entry">
+        <div class="eyebrow">MONEY JOURNAL</div>
+        <h2>Add a transaction</h2>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <input id="moneySearch" type="search"
-            placeholder="Search remarks or expenses..."
-            oninput="filterMoneyRows()"
-            aria-label="Search transactions">
-          <button class="secondary" onclick="exportMoneyCSV()">Export CSV ↓</button>
-        </div>
+        <form id="moneyForm" onsubmit="return false">
+          <div class="money-form-grid">
+            <div class="wide">${field("Date","date","date","",today())}</div>
+            <div class="wide">${field("Expenses / description","expenses","text","What was this transaction for?")}</div>
+            ${field("Amount credit (₹)","credit","number","0")}
+            ${field("Amount debit (₹)","debit","number","0")}
+            <div class="wide">${field("Investments (₹)","investment","number","0")}</div>
+            <div class="wide">${selectField("Mode of transactions","mode",moneyOptions)}</div>
+            <div class="wide">${area("Remarks","remarks","Optional notes or details...")}</div>
+          </div>
+
+          <div class="actions">
+            <button class="primary" type="button" onclick="addMoney(this)">Save transaction ♡</button>
+          </div>
+        </form>
+
+        <p class="money-note">
+          Enter a value in credit, debit or investments. Investments are treated as money allocated out of your available balance.
+        </p>
       </div>
 
-      <div class="money-table-wrap">
-        <table class="money-table" id="moneyTable">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Expenses</th>
-              <th>Amount credit</th>
-              <th>Amount Debit</th>
-              <th>Investments</th>
-              <th>Mode of Transactions</th>
-              <th>Remarks</th>
-              <th>Total Balance</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
+      <div class="card money-ledger">
+        <div class="money-toolbar">
+          <div>
+            <div class="eyebrow">YOUR RECORDS</div>
+            <h2 style="margin:3px 0">Money ledger</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input id="moneySearch" type="search"
+              placeholder="Search remarks or expenses..."
+              oninput="filterMoneyRows()"
+              aria-label="Search transactions">
+            <button class="secondary" onclick="exportMoneyCSV()">Export CSV ↓</button>
+          </div>
+        </div>
 
-          <tbody id="moneyTableBody">
-            ${rows.length?rows.map(m=>`
-              <tr data-search="${escapeHTML([m.expenses,m.remarks,m.mode].join(" ").toLowerCase())}">
-                <td>${dateText(m.date)}</td>
-                <td>${escapeHTML(m.expenses||m.title||"—")}</td>
-                <td class="numeric">${Number(m.credit)?"₹"+Number(m.credit).toFixed(2):"—"}</td>
-                <td class="numeric">${Number(m.debit)?"₹"+Number(m.debit).toFixed(2):"—"}</td>
-                <td class="numeric">${Number(m.investment)?"₹"+Number(m.investment).toFixed(2):"—"}</td>
-                <td>${escapeHTML(m.mode||"—")}</td>
-                <td>${escapeHTML(m.remarks||"—")}</td>
-                <td class="numeric balance">₹${Number(balances[m.id]||0).toFixed(2)}</td>
-                <td class="row-actions">
-                  <button class="secondary" onclick="editMoney('${m.id}')">Edit</button>
-                  <button class="danger" onclick="removeItem('money','${m.id}')">×</button>
-                </td>
-              </tr>
-            `).join(""):`
+        <div class="money-table-wrap">
+          <table class="money-table" id="moneyTable">
+            <thead>
               <tr>
-                <td colspan="9">
-                  <div class="empty">Your money ledger is waiting for its first entry.</div>
-                </td>
+                <th>Date</th>
+                <th>Expenses</th>
+                <th>Amount credit</th>
+                <th>Amount Debit</th>
+                <th>Investments</th>
+                <th>Mode of Transactions</th>
+                <th>Remarks</th>
+                <th>Total Balance</th>
+                <th>Actions</th>
               </tr>
-            `}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody id="moneyTableBody">
+              ${rows.length?rows.map(m=>`
+                <tr data-search="${escapeHTML([m.expenses,m.remarks,m.mode].join(" ").toLowerCase())}">
+                  <td>${dateText(m.date)}</td>
+                  <td>${escapeHTML(m.expenses||m.title||"—")}</td>
+                  <td class="numeric">${Number(m.credit)?"₹"+Number(m.credit).toFixed(2):"—"}</td>
+                  <td class="numeric">${Number(m.debit)?"₹"+Number(m.debit).toFixed(2):"—"}</td>
+                  <td class="numeric">${Number(m.investment)?"₹"+Number(m.investment).toFixed(2):"—"}</td>
+                  <td>${escapeHTML(m.mode||"—")}</td>
+                  <td>${escapeHTML(m.remarks||"—")}</td>
+                  <td class="numeric balance">₹${Number(balances[m.id]||0).toFixed(2)}</td>
+                  <td class="row-actions">
+                    <button class="secondary" onclick="editMoney('${m.id}')">Edit</button>
+                    <button class="danger" onclick="removeItem('money','${m.id}')">×</button>
+                  </td>
+                </tr>`).join(""):`
+                <tr><td colspan="9">
+                  <div class="empty">Your money ledger is waiting for its first entry.</div>
+                </td></tr>`}
+            </tbody>
+          </table>
+        </div>
 
-      <p class="money-note">
-        Running balance = previous balance + credit − debit − investments.
-        Scroll sideways to see every column on smaller screens.
-      </p>
-    </div>
-  </div>`;
+        <p class="money-note">
+          Running balance = previous balance + credit − debit − investments. Scroll sideways to see every column on smaller screens.
+        </p>
+      </div>
+    </div>`;
 }
 
 function addMoney(button) {
   const f=button.closest("form");
-
   const expenses=read(f,"expenses");
   const credit=Number(read(f,"credit"))||0;
   const debit=Number(read(f,"debit"))||0;
   const investment=Number(read(f,"investment"))||0;
 
   if(!expenses) return alert("Please add a short description for this transaction.");
-
-  if([credit,debit,investment].some(n=>!Number.isFinite(n)||n<0)) {
+  if([credit,debit,investment].some(n=>!Number.isFinite(n)||n<0))
     return alert("Amounts must be zero or more.");
-  }
-
-  if(credit===0&&debit===0&&investment===0) {
+  if(credit===0&&debit===0&&investment===0)
     return alert("Enter an amount in credit, debit or investments.");
-  }
 
   data.money.push({
     id:uid(),
     date:read(f,"date")||today(),
-    expenses,
-    credit,
-    debit,
-    investment,
+    expenses,credit,debit,investment,
     mode:read(f,"mode"),
     remarks:read(f,"remarks")
   });
-
   saveData();render();
 }
 
@@ -1679,34 +2039,22 @@ function editMoney(id) {
 
   const expenses=prompt("Expenses / description:",m.expenses||m.title||"");
   if(expenses===null) return;
-
   const credit=prompt("Amount credit:",Number(m.credit)||0);
   if(credit===null) return;
-
   const debit=prompt("Amount debit:",Number(m.debit)||0);
   if(debit===null) return;
-
   const investment=prompt("Investments:",Number(m.investment)||0);
   if(investment===null) return;
-
   const mode=prompt("Mode of transactions:",m.mode||"Not specified");
   if(mode===null) return;
-
   const remarks=prompt("Remarks:",m.remarks||"");
   if(remarks===null) return;
 
-  const values=[
-    Number(credit)||0,
-    Number(debit)||0,
-    Number(investment)||0
-  ];
-
-  if(values.some(n=>!Number.isFinite(n)||n<0)||values.every(n=>n===0)) {
+  const values=[Number(credit)||0,Number(debit)||0,Number(investment)||0];
+  if(values.some(n=>!Number.isFinite(n)||n<0)||values.every(n=>n===0))
     return alert("Please enter valid non-negative amounts, with at least one amount above zero.");
-  }
 
   const target=data.money.find(x=>x.id===id);
-
   Object.assign(target,{
     expenses:expenses.trim(),
     credit:values[0],
@@ -1715,13 +2063,11 @@ function editMoney(id) {
     mode:mode.trim(),
     remarks:remarks.trim()
   });
-
   saveData();render();
 }
 
 function filterMoneyRows() {
   const query=(document.getElementById("moneySearch")?.value||"").toLowerCase();
-
   document.querySelectorAll("#moneyTableBody tr[data-search]").forEach(row=>{
     row.style.display=row.dataset.search.includes(query)?"":"none";
   });
@@ -1729,14 +2075,11 @@ function filterMoneyRows() {
 
 function exportMoneyCSV() {
   const {sorted,balances}=moneyLedgerRows();
-
   const headers=[
     "Date","Expenses","Amount credit","Amount Debit",
     "Investments","Mode of Transactions","Remarks","Total Balance"
   ];
-
   const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
-
   const lines=[
     headers,
     ...sorted.map(m=>[
@@ -1746,10 +2089,7 @@ function exportMoneyCSV() {
     ])
   ].map(row=>row.map(quote).join(","));
 
-  const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{
-    type:"text/csv;charset=utf-8"
-  });
-
+  const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
   a.href=url;
@@ -1767,6 +2107,7 @@ function eventsPage() {
       field("Date","date","date","",today())+
       area("Notes","notes","A little reminder..."),
       "addEvent")}
+
     <div class="card s8">
       <h2>Dates to remember</h2>
       ${data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`
@@ -1777,7 +2118,8 @@ function eventsPage() {
             <div class="entry">${escapeHTML(e.notes)}</div>
           </div>
           <button class="danger" onclick="removeItem('events','${e.id}')">×</button>
-        </div>`).join("")||`<div class="empty">Keep your important dates here.</div>`}
+        </div>`).join("")||`
+        <div class="empty">Keep your important dates here.</div>`}
     </div>
   </div>`;
 }
@@ -1785,7 +2127,6 @@ function eventsPage() {
 function addEvent(button) {
   const f=button.closest("form");
   const title=read(f,"title");
-
   if(!title) return alert("Enter an event name.");
 
   data.events.push({
@@ -1794,13 +2135,14 @@ function addEvent(button) {
     date:read(f,"date")||today(),
     notes:read(f,"notes")
   });
-
   saveData();render();
 }
 
-/* SETTINGS */
+/* SETTINGS + CUSTOM SPACES */
 
 function settingsPage() {
+  const modules=navigation.filter(([id])=>id!=="home"&&id!=="settings");
+
   return `<div class="grid">
     <div class="card s6">
       <h2>Your profile</h2>
@@ -1823,27 +2165,183 @@ function settingsPage() {
     </div>
 
     <div class="card s12">
+      <div class="eyebrow">MAKE IT YOURS</div>
+      <h2>Customise my Meadow</h2>
+      <p class="sub">Keep the spaces you use, hide the ones you don't need, and create new spaces for your own hobbies and interests.</p>
+      <h3>Choose your default spaces</h3>
+
+      ${modules.map(([id,icon,label])=>`
+        <div class="settings-module">
+          <label for="mod_${id}">${icon} &nbsp; ${label}</label>
+          <input id="mod_${id}" type="checkbox"
+            ${data.hiddenPages.includes(id)?"":"checked"}
+            onchange="toggleModule('${id}',this.checked)">
+        </div>`).join("")}
+
+      <p class="sub">Hiding a space does not delete its saved information. You can bring it back any time.</p>
+    </div>
+
+    <div class="card s12">
+      <h2>Create your own space ✧</h2>
+      <p class="sub">For dance, reading, art, BTS, photography, gardening, travel — anything you love.</p>
+
+      <form id="customSectionForm" onsubmit="return false">
+        <div class="custom-form">
+          <div class="field">
+            <label>Space name</label>
+            <input name="name" placeholder="e.g. Dance studio" maxlength="35">
+          </div>
+          <div class="field">
+            <label>Icon / emoji</label>
+            <input name="icon" value="✧" maxlength="4">
+          </div>
+        </div>
+        <button class="primary" type="button" onclick="addCustomSection()">Create my space +</button>
+      </form>
+
+      <div class="custom-section-list" style="margin-top:18px">
+        ${data.customSections.map(x=>`
+          <div class="custom-section-card">
+            <div class="section-symbol">${escapeHTML(x.icon||"✧")}</div>
+            <h3>${escapeHTML(x.name)}</h3>
+            <p class="sub">${x.items.length} activities saved</p>
+            <div class="actions">
+              <button class="secondary" onclick="go('custom_${x.id}')">Open</button>
+              <button class="secondary" onclick="moveCustomSection('${x.id}',-1)">↑</button>
+              <button class="secondary" onclick="moveCustomSection('${x.id}',1)">↓</button>
+              <button class="danger" onclick="deleteCustomSection('${x.id}')">Remove</button>
+            </div>
+          </div>`).join("")||`
+          <p class="sub">You haven't created any personal spaces yet.</p>`}
+      </div>
+    </div>
+
+    <div class="card s12">
       <h2>About Meadow</h2>
-      <p class="sub">Your personal planner, journal and vision board. Your information is stored locally in this browser.</p>
-      <p class="sub">There is no login and no cloud synchronisation. Export backups regularly if you want to keep your information safe.</p>
+      <p class="sub">Your personal planner, journal and vision board. Your information is stored locally in this browser. There is no login or cloud synchronisation. Export backups regularly.</p>
       <button class="danger" onclick="clearData()">Clear all Meadow data</button>
     </div>
   </div>`;
 }
 
+function toggleModule(id,enabled) {
+  data.hiddenPages=data.hiddenPages.filter(x=>x!==id);
+  if(!enabled) data.hiddenPages.push(id);
+  saveData();
+  if(!enabled&&currentPage===id) currentPage="settings";
+  render();
+}
+
+function addCustomSection() {
+  const f=document.getElementById("customSectionForm");
+  const name=read(f,"name");
+  if(!name) return alert("Give your new space a name.");
+
+  data.customSections.push({
+    id:uid(),
+    name,
+    icon:read(f,"icon")||"✧",
+    items:[]
+  });
+  saveData();render();
+}
+
+function moveCustomSection(id,delta) {
+  const i=data.customSections.findIndex(x=>x.id===id);
+  const j=i+delta;
+  if(i<0||j<0||j>=data.customSections.length) return;
+
+  [data.customSections[i],data.customSections[j]]=
+    [data.customSections[j],data.customSections[i]];
+
+  saveData();render();
+}
+
+function deleteCustomSection(id) {
+  if(!confirm("Remove this personal space and its saved activities? Export a backup first if you want to keep them.")) return;
+  data.customSections=data.customSections.filter(x=>x.id!==id);
+  if(currentPage==="custom_"+id) currentPage="settings";
+  saveData();render();
+}
+
+function customSectionPage(id) {
+  const section=data.customSections.find(x=>x.id===id);
+  if(!section) return "";
+
+  return `<div class="grid">
+    <div class="card s12 hero">
+      <div class="section-symbol">${escapeHTML(section.icon||"✧")}</div>
+      <h2>${escapeHTML(section.name)}</h2>
+      <p>A little space for something you love.</p>
+    </div>
+
+    ${cardForm("Add to this space",
+      field("Activity / idea","title","text","What would you like to do?")+
+      field("Date (optional)","date","date")+
+      area("Notes","notes","A little detail..."),
+      "addCustomItem")}
+
+    <div class="card s8">
+      <h2>Your ${escapeHTML(section.name)} list</h2>
+      ${section.items.length?section.items.map(x=>`
+        <div class="item">
+          <div class="item-main">
+            <b>${escapeHTML(x.title)}</b>
+            ${x.date?`<small>${dateText(x.date)}</small>`:""}
+            <div class="sub">${escapeHTML(x.notes||"")}</div>
+          </div>
+          <div class="item-actions">
+            <input type="checkbox" style="width:auto"
+              ${x.done?"checked":""}
+              onchange="toggleCustomItem('${id}','${x.id}')">
+            <button class="danger" onclick="removeCustomItem('${id}','${x.id}')">×</button>
+          </div>
+        </div>`).join(""):`
+        <div class="empty">Your ideas and activities will collect here.</div>`}
+    </div>
+  </div>`;
+}
+
+function addCustomItem(button) {
+  const f=button.closest("form");
+  const section=data.customSections.find(x=>"custom_"+x.id===currentPage);
+  const title=read(f,"title");
+  if(!section||!title) return alert("Add an activity name.");
+
+  section.items.push({
+    id:uid(),
+    title,
+    date:read(f,"date"),
+    notes:read(f,"notes"),
+    done:false
+  });
+  saveData();render();
+}
+
+function toggleCustomItem(sid,id) {
+  const s=data.customSections.find(x=>x.id===sid);
+  const item=s?.items.find(x=>x.id===id);
+  if(item) item.done=!item.done;
+  saveData();render();
+}
+
+function removeCustomItem(sid,id) {
+  const s=data.customSections.find(x=>x.id===sid);
+  if(s) s.items=s.items.filter(x=>x.id!==id);
+  saveData();render();
+}
+
+/* PROFILE + BACKUPS */
+
 function editProfile() {
   const name=prompt("What should Meadow call you?",data.profile.name);
   if(name===null||!name.trim()) return;
-
   data.profile.name=name.trim();
   saveData();render();
 }
 
 function exportData() {
-  const blob=new Blob([JSON.stringify(data,null,2)],{
-    type:"application/json"
-  });
-
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
   a.href=url;
@@ -1857,26 +2355,21 @@ function importData(input) {
   if(!file) return;
 
   const reader=new FileReader();
-
   reader.onload=()=>{
     try {
       const imported=JSON.parse(reader.result);
-
-      if(!imported||typeof imported!=="object"||!imported.profile) {
+      if(!imported||typeof imported!=="object"||!imported.profile)
         throw new Error("Invalid backup");
-      }
 
       if(!confirm("Import this backup? It will replace the current Meadow data.")) return;
 
       data={...emptyData(),...imported};
       saveData();render();
-
       alert("Your backup has been restored ♡");
     } catch(e) {
       alert("That file doesn't look like a valid Meadow backup.");
     }
   };
-
   reader.readAsText(file);
 }
 
@@ -1885,7 +2378,6 @@ function clearData() {
 
   localStorage.removeItem(STORAGE_KEY);
   localStorage.removeItem("meadow_weekly");
-
   data=emptyData();
   currentPage="home";
   render();
@@ -1893,6 +2385,7 @@ function clearData() {
 
 function removeItem(collection,id) {
   if(!confirm("Remove this item?")) return;
+  if(!Array.isArray(data[collection])) return;
 
   data[collection]=data[collection].filter(x=>x.id!==id);
   saveData();render();
