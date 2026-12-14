@@ -80,72 +80,57 @@ button.primary {
   background:var(--plum);
   color:white;
   border:0;
-  padding:12px 19px;
   border-radius:11px;
-  transition:.2s;
+  padding:12px 17px;
 }
-button.primary:hover { background:#80617a; }
 
 button.secondary {
-  background:var(--lavender);
+  background:rgba(255,255,255,.7);
   color:var(--plum);
-  border:0;
-  padding:10px 14px;
+  border:1px solid var(--line);
   border-radius:10px;
+  padding:10px 14px;
 }
 
 button.danger {
-  border:0;
-  background:#f6e3e5;
-  color:#985968;
-  border-radius:9px;
-  padding:8px 11px;
+  background:#f7e5e7;
+  color:#9c6675;
+  border:1px solid #efd3d9;
+  border-radius:10px;
+  padding:9px 13px;
 }
+
+button:hover { filter:brightness(.98); transform:translateY(-1px); }
 
 input,textarea,select {
   width:100%;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#fffdfb;
   padding:12px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.86);
+  border-radius:10px;
   color:var(--ink);
 }
 
-textarea { min-height:105px; resize:vertical; }
+textarea { resize:vertical; min-height:100px; }
 
 label {
   display:block;
   color:var(--muted);
   font-size:12px;
-  margin-bottom:7px;
+  margin:0 0 6px;
 }
 
-.field { margin:14px 0; }
+.field { margin-bottom:14px; min-width:0; }
+.field input,.field select,.field textarea { min-width:0; }
 
-.welcome {
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:25px;
-  background:linear-gradient(rgba(48,30,47,.36),rgba(48,30,47,.48));
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:13px;
 }
 
-.welcome-card {
-  width:min(490px,100%);
-  background:var(--paper);
-  border:1px solid rgba(255,255,255,.7);
-  border-radius:25px;
-  padding:40px;
-  box-shadow:var(--shadow);
-  backdrop-filter:blur(15px);
-}
-
-.welcome-card .intro {
-  color:var(--muted);
-  line-height:1.8;
-}
-
-.welcome-card .primary { width:100%; margin-top:10px; }
+#app { min-height:100vh; }
 
 .layout { min-height:100vh; }
 
@@ -153,86 +138,75 @@ label {
   position:fixed;
   inset:0 auto 0 0;
   width:245px;
+  background:rgba(255,249,247,.94);
+  border:1px solid rgba(255,255,255,.7);
+  backdrop-filter:blur(18px);
+  padding:22px 16px;
   overflow-y:auto;
-  background:rgba(255,248,247,.94);
-  backdrop-filter:blur(17px);
-  border-right:1px solid rgba(255,255,255,.6);
-  padding:25px 17px;
-  z-index:5;
+  z-index:20;
 }
 
-.sidebar .brand { font-size:36px; margin:0 12px; }
-.tagline {
-  font:italic 13px 'Playfair Display',serif;
+.sidebar .brand { font-size:32px; }
+.brand-sub {
+  font:italic 12px 'Playfair Display',serif;
   color:var(--muted);
-  margin:0 12px 27px;
+  margin:0 0 25px 5px;
 }
 
 .nav-label {
-  font-size:10px;
+  font-size:9px;
   letter-spacing:2px;
-  color:#b49da9;
-  margin:22px 12px 8px;
+  color:#b49aa5;
+  margin:20px 9px 8px;
 }
 
-.nav {
+.nav-link {
   display:flex;
-  gap:12px;
   align-items:center;
+  gap:12px;
   width:100%;
-  border:0;
-  background:transparent;
-  color:#796977;
-  padding:11px 13px;
-  border-radius:10px;
-  text-align:left;
+  padding:10px 12px;
   margin:3px 0;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#766a73;
+  text-align:left;
+  font-size:13px;
 }
 
-.nav:hover,.nav.active {
-  background:#eee1e9;
+.nav-link.active {
+  background:#f0e2e8;
   color:var(--plum);
+  font-weight:600;
 }
 
-.nav-icon { width:20px; text-align:center; }
+.nav-link span:first-child {
+  width:15px;
+  text-align:center;
+}
 
 .main {
   margin-left:245px;
-  padding:30px;
-  width:calc(100% - 245px);
-  max-width:1600px;
+  padding:28px 34px;
+  max-width:1700px;
 }
 
 .topbar {
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:15px;
-  margin-bottom:25px;
-  background:rgba(255,249,247,.87);
-  padding:18px 22px;
-  border-radius:16px;
-  backdrop-filter:blur(12px);
-}
-
-.topbar h1 { font-size:32px; }
-
-.card {
-  min-width:0;
-  background:var(--paper);
+  background:rgba(255,249,247,.92);
   border:1px solid rgba(255,255,255,.75);
-  border-radius:17px;
-  padding:21px;
-  box-shadow:var(--shadow);
-  backdrop-filter:blur(12px);
+  border-radius:15px;
+  padding:18px 23px;
+  margin-bottom:20px;
+  backdrop-filter:blur(15px);
 }
 
-.hero {
-  background:linear-gradient(120deg,rgba(245,220,222,.96),rgba(235,226,239,.95));
-  padding:28px;
-}
-
-.hero h2 { font-size:30px; }
+.topbar h1 { font-size:29px; }
+.topbar .sub { margin:2px 0 0; }
 
 .grid {
   display:grid;
@@ -247,92 +221,74 @@ label {
 .s5 { grid-column:span 5; }
 .s4 { grid-column:span 4; }
 
-.stat {
-  font:500 31px 'Playfair Display',serif;
-  color:var(--plum);
-  margin:8px 0;
+.card {
+  min-width:0;
+  padding:21px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:17px;
+  background:rgba(255,249,247,.94);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(15px);
 }
 
-.section { display:none; }
-.section.active { display:block; }
+.card h2 { margin-bottom:14px; }
+
+.welcome-card {
+  background:linear-gradient(135deg,rgba(255,249,247,.96),rgba(242,224,233,.94));
+  padding:30px;
+}
+
+.stat {
+  font:500 27px 'Playfair Display',serif;
+  color:var(--plum);
+}
+
+.stat-card {
+  background:rgba(255,249,247,.95);
+  border-radius:15px;
+  padding:17px;
+  border:1px solid rgba(255,255,255,.8);
+}
 
 .item {
   display:flex;
   justify-content:space-between;
-  align-items:center;
+  align-items:flex-start;
   gap:12px;
-  padding:12px 0;
+  padding:13px 0;
   border-bottom:1px solid var(--line);
 }
+
 .item:last-child { border-bottom:0; }
+.item-main { min-width:0; flex:1; }
+.item b { color:var(--plum); }
 .item small {
   display:block;
   color:var(--muted);
-  margin-top:5px;
+  font-size:11px;
+  margin-top:4px;
 }
-.item-main { min-width:0; flex:1; }
-.item-actions {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  flex:0 0 auto;
+.entry {
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin-top:6px;
 }
-.item-actions button { flex:0 0 auto; }
-
-.actions {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:12px;
-}
-
 .empty {
   text-align:center;
   color:var(--muted);
+  padding:35px 15px;
   font-size:13px;
-  padding:25px 10px;
 }
 
-.progress {
-  height:7px;
-  background:#eee3e9;
-  border-radius:20px;
-  overflow:hidden;
-  margin:9px 0;
-}
-.progress span {
-  display:block;
-  height:100%;
-  background:var(--mauve);
-  border-radius:20px;
-}
+.form-card { min-width:0; }
+.form-card form { min-width:0; }
+.form-card .field { min-width:0; }
+.form-card .field input,
+.form-card .field select,
+.form-card .field textarea { min-width:0; }
 
-.entry {
-  white-space:pre-wrap;
-  line-height:1.7;
-  color:#6f5d69;
-  font-size:14px;
-  margin-top:9px;
-}
-
-.photo-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
-  gap:13px;
-}
-.photo {
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:white;
-}
-.photo img {
-  display:block;
-  width:100%;
-  height:170px;
-  object-fit:cover;
-}
-.photo-content { padding:11px; }
+.card > .grid { min-width:0; }
 
 .day-check {
   display:inline-flex;
@@ -352,6 +308,320 @@ footer {
 
 .mobile-only { display:none; }
 
+/* MONEY — full ledger layout */
+
+.money-entry { grid-column:span 4; }
+.money-ledger { grid-column:span 8; }
+
+.money-table-wrap {
+  width:100%;
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.65);
+}
+
+.money-table {
+  width:100%;
+  min-width:1050px;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:12px;
+}
+
+.money-table th {
+  background:#f2e5e9;
+  color:var(--plum);
+  text-align:left;
+  font-weight:600;
+  padding:13px 12px;
+  white-space:nowrap;
+}
+
+.money-table td {
+  padding:12px;
+  border-top:1px solid var(--line);
+  vertical-align:top;
+}
+
+.money-table tbody tr:nth-child(even) {
+  background:rgba(249,239,241,.55);
+}
+
+.money-table td.numeric {
+  text-align:right;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+.money-table td.balance {
+  color:var(--plum);
+  font-weight:700;
+}
+
+.money-table .row-actions { white-space:nowrap; }
+.money-table .row-actions button { margin:2px; }
+
+.money-form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 14px;
+}
+
+.money-form-grid .wide { grid-column:1/-1; }
+
+.money-stat-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:17px;
+}
+
+.money-stat-card {
+  background:linear-gradient(135deg,rgba(255,249,247,.97),rgba(241,226,234,.95));
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:16px;
+  padding:18px;
+  min-width:0;
+}
+
+.money-stat-card .stat {
+  font-size:25px;
+  overflow-wrap:anywhere;
+}
+
+.money-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.money-toolbar input,.money-toolbar select { max-width:220px; }
+
+.money-note {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+/* VISION BOARD — dreamy scrapbook */
+
+.vision-page { position:relative; }
+
+.vision-intro {
+  background:linear-gradient(135deg,rgba(255,248,248,.96),rgba(241,229,240,.94));
+}
+
+.vision-upload {
+  position:relative;
+  overflow:hidden;
+}
+
+.vision-upload:before {
+  content:"✧";
+  position:absolute;
+  right:25px;
+  top:12px;
+  color:#c49aad;
+  font:38px 'Playfair Display',serif;
+  opacity:.55;
+  pointer-events:none;
+}
+
+.vision-board-card {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(255,255,255,.95),transparent 30%),
+    radial-gradient(circle at 90% 80%,rgba(234,214,230,.55),transparent 30%),
+    linear-gradient(145deg,rgba(255,250,249,.97),rgba(247,238,245,.96));
+}
+
+.vision-board-card:before,
+.vision-board-card:after {
+  content:"✧";
+  position:absolute;
+  color:#c59aae;
+  opacity:.45;
+  pointer-events:none;
+}
+
+.vision-board-card:before {
+  right:25px;
+  top:15px;
+  font-size:28px;
+}
+
+.vision-board-card:after {
+  left:18px;
+  bottom:12px;
+  font-size:20px;
+}
+
+.vision-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.vision-heading p { margin:4px 0 17px; }
+
+.vision-controls {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.vision-board {
+  columns:3 220px;
+  column-gap:19px;
+  padding:7px 2px 16px;
+}
+
+.vision-tile {
+  display:inline-block;
+  width:100%;
+  break-inside:avoid;
+  margin:0 0 19px;
+  padding:10px 10px 13px;
+  background:#fffdfc;
+  border:1px solid rgba(221,197,207,.85);
+  border-radius:5px 5px 13px 13px;
+  box-shadow:0 9px 24px rgba(91,57,78,.12);
+  transform:rotate(var(--tilt, -.5deg));
+  transition:transform .25s,box-shadow .25s;
+}
+
+.vision-tile:nth-child(3n+2) { --tilt:1.1deg; }
+.vision-tile:nth-child(3n) { --tilt:-1.2deg; }
+
+.vision-tile:hover {
+  transform:translateY(-4px) rotate(0);
+  box-shadow:0 15px 30px rgba(91,57,78,.17);
+}
+
+.vision-tile img {
+  width:100%;
+  height:auto;
+  max-height:360px;
+  object-fit:cover;
+  display:block;
+  border-radius:3px;
+  background:#f1e6eb;
+}
+
+.vision-tile-caption { padding:11px 3px 0; }
+
+.vision-tile-caption b {
+  font:500 16px 'Playfair Display',serif;
+  color:var(--plum);
+}
+
+.vision-tile-caption p {
+  margin:5px 0 9px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.vision-tile-actions {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+}
+
+.vision-tile-actions button {
+  font-size:11px;
+  padding:6px 9px;
+}
+
+.vision-quote {
+  text-align:center;
+  color:#8d6d82;
+  font:italic 17px 'Playfair Display',serif;
+  padding:10px 15px 0;
+}
+
+.vision-empty {
+  text-align:center;
+  padding:55px 20px;
+  color:var(--muted);
+}
+
+.vision-empty .sparkle {
+  font:42px 'Playfair Display',serif;
+  color:#c49aad;
+}
+
+.vision-fullscreen {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:50;
+  margin:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  max-height:100vh;
+  overflow:auto;
+  border-radius:0 !important;
+  padding:clamp(18px,3vw,42px) !important;
+  background:linear-gradient(145deg,rgba(255,249,248,.98),rgba(242,231,241,.98));
+  backdrop-filter:blur(20px);
+}
+
+body.vision-mode { overflow:hidden; }
+
+body.vision-mode .sidebar,
+body.vision-mode .topbar,
+body.vision-mode footer {
+  display:none !important;
+}
+
+body.vision-mode .main {
+  margin:0 !important;
+  padding:0 !important;
+  width:100% !important;
+  max-width:none !important;
+}
+
+body.vision-mode .vision-upload { display:none !important; }
+body.vision-mode .vision-board-card { min-height:100vh; }
+body.vision-mode .vision-board { columns:4 230px; }
+
+.vision-exit {
+  position:fixed;
+  z-index:60;
+  top:16px;
+  right:18px;
+  box-shadow:0 5px 18px rgba(67,40,59,.15);
+}
+
+@media(max-width:1000px) {
+  .money-entry,.money-ledger { grid-column:span 12; }
+  .money-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .vision-board { columns:2 180px; }
+  body.vision-mode .vision-board { columns:2 180px; }
+}
+
+@media(max-width:600px) {
+  .money-form-grid { grid-template-columns:1fr; }
+  .money-form-grid .wide { grid-column:auto; }
+  .money-stat-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+  .money-stat-card { padding:13px; }
+  .money-stat-card .stat { font-size:21px; }
+  .vision-board { columns:2 135px; column-gap:10px; }
+  .vision-tile { padding:7px 7px 10px; margin-bottom:12px; }
+  .vision-tile img { max-height:250px; }
+  .vision-fullscreen { padding:16px 12px 28px !important; }
+}
+
 @media(min-width:1200px) {
   .main { padding:35px 42px; }
   .grid { gap:20px; }
@@ -365,32 +635,9 @@ footer {
   .sidebar {
     inset:auto 0 0 0;
     width:100%;
-    height:auto;
-    padding:7px 5px;
-    display:flex;
-    overflow-x:auto;
-    border-right:0;
-    border-top:1px solid var(--line);
-    gap:2px;
-  }
-  .sidebar .brand,.tagline,.nav-label { display:none; }
-  .nav {
-    flex:0 0 auto;
-    width:auto;
-    display:flex;
-    flex-direction:column;
-    gap:3px;
-    padding:8px 11px;
-    margin:0;
-    font-size:10px;
-    text-align:center;
-  }
-  .nav-icon { width:auto; font-size:17px; }
-  .main {
-    margin:0;
-    width:100%;
     padding:16px 13px 95px;
   }
+
   .topbar { padding:15px; }
   .topbar h1 { font-size:25px; }
   .s8,.s7,.s6,.s5,.s4 { grid-column:span 12; }
@@ -444,9 +691,11 @@ function loadData() {
 
 let data = loadData();
 let currentPage = "home";
+let visionFullscreen = false;
 
 function saveData() {
   try {
+    if(Array.isArray(data.money)) data.money=moneyEntries();
     localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
   } catch(e) {
     alert("Your browser storage is full. Export your data and remove some large images.");
@@ -469,15 +718,14 @@ function dateText(date=today()) {
 function field(label,name,type="text",placeholder="",value="") {
   return `<div class="field">
     <label>${label}</label>
-    <input name="${name}" type="${type}" placeholder="${placeholder}"
-      value="${escapeHTML(value)}">
+    <input name="${name}" type="${type}" placeholder="${placeholder}" value="${value}" ${type==="number"?'min="0" step="0.01"':""}>
   </div>`;
 }
 
-function area(label,name,placeholder="",value="") {
+function area(label,name,placeholder="") {
   return `<div class="field">
     <label>${label}</label>
-    <textarea name="${name}" placeholder="${placeholder}">${escapeHTML(value)}</textarea>
+    <textarea name="${name}" placeholder="${placeholder}"></textarea>
   </div>`;
 }
 
@@ -491,110 +739,119 @@ function selectField(label,name,options) {
 }
 
 function read(form,name) {
-  return form.querySelector(`[name="${name}"]`)?.value?.trim() || "";
+  return form.querySelector(`[name="${name}"]`)?.value?.trim()||"";
+}
+
+function cardForm(title,content,handler) {
+  return `<div class="card s4 form-card">
+    <h2>${title}</h2>
+    <form onsubmit="return false">
+      ${content}
+      <div class="actions">
+        <button class="primary" type="button" onclick="${handler}(this)">Save ♡</button>
+      </div>
+    </form>
+  </div>`;
 }
 
 function showWelcome() {
   document.getElementById("app").innerHTML = `
-    <div class="welcome">
-      <div class="welcome-card">
+    <div style="min-height:100vh;display:grid;place-items:center;padding:20px">
+      <div class="card" style="width:min(540px,100%);padding:35px">
         <div class="eyebrow">A LITTLE SPACE TO GROW</div>
-        <h1 class="brand">Meadow</h1>
-        <p class="intro">
-          Your plans, dreams, memories and everyday rituals.
-          A little corner of the internet that belongs to you.
-        </p>
-        <form id="welcomeForm" onsubmit="return false">
+        <div class="brand">Meadow</div>
+        <p class="sub">A gentle place for everything you're becoming.</p>
+        <form id="welcomeForm">
           ${field("What should we call you?","name","text","Your name")}
           ${field("Birthday (optional)","birthday","date")}
-          ${field("What chapter of life are you in?","chapter","text","College, new beginnings...")}
-          ${area("Your intention for this season","intention","What would you like Meadow to help you with?")}
-          <button class="primary" onclick="createProfile()">Enter Meadow →</button>
+          ${selectField("What chapter of life are you in?","chapter",["College life","School life","Working life","A new beginning","Finding my way","Other"])}
+          ${area("What would you like to grow into?","intention","Your hopes, dreams and little intentions...")}
+          <button class="primary" type="submit">Enter Meadow ✧</button>
         </form>
-        <p class="muted">No account. No login. Your data stays in this browser.</p>
       </div>
     </div>`;
-}
 
-function createProfile() {
-  const form = document.getElementById("welcomeForm");
-  const name = read(form,"name");
-  if(!name) return alert("Please enter your name.");
-
-  data.profile = {
-    name,
-    birthday:read(form,"birthday"),
-    chapter:read(form,"chapter"),
-    intention:read(form,"intention")
+  document.getElementById("welcomeForm").onsubmit=e=>{
+    e.preventDefault();
+    const f=e.target;
+    const name=read(f,"name");
+    if(!name) return alert("Tell Meadow your name first.");
+    data.profile={
+      name,
+      birthday:read(f,"birthday"),
+      chapter:read(f,"chapter"),
+      intention:read(f,"intention")
+    };
+    saveData();
+    render();
   };
-  saveData();
-  render();
 }
 
 const navigation = [
   ["home","⌂","Home","YOUR SPACE"],
-  ["planner","▦","Planner"],
-  ["goals","✧","Goals"],
-  ["habits","♡","Habits"],
-  ["journal","✎","Journal"],
-  ["vision","▧","Vision board"],
+  ["planner","▦","Planner","YOUR SPACE"],
+  ["goals","✧","Goals","YOUR SPACE"],
+  ["habits","♡","Habits","YOUR SPACE"],
+  ["journal","✎","Journal","YOUR SPACE"],
+  ["vision","▧","Vision board","YOUR SPACE"],
   ["wellbeing","☼","Wellbeing","YOUR LIFE"],
-  ["study","⌑","Academics"],
-  ["writing","✧","Writing"],
-  ["recipes","♧","Kitchen"],
-  ["money","₹","Money"],
+  ["academics","▫","Academics","YOUR LIFE"],
+  ["writing","✧","Writing","YOUR LIFE"],
+  ["kitchen","♧","Kitchen","YOUR LIFE"],
+  ["money","₹","Money","YOUR LIFE"],
   ["events","✦","Events","MORE"],
-  ["settings","⚙","Settings"]
+  ["settings","⚙","Settings","MORE"]
 ];
 
-const titles = {
-  home:"A fresh little start",
+const pageTitles = {
+  home:"Your little corner",
   planner:"Your planner",
-  goals:"Things you're growing toward",
-  habits:"Little things, often",
-  journal:"Your digital journal",
+  goals:"Things you're growing towards",
+  habits:"Little things, every day",
+  journal:"A page for your thoughts",
   vision:"A life you're dreaming of",
   wellbeing:"Take care of you",
-  study:"Your study corner",
-  writing:"Stories in progress",
-  recipes:"The kitchen corner",
+  academics:"Your study corner",
+  writing:"Your stories",
+  kitchen:"A little recipe book",
   money:"Your money corner",
   events:"Dates to remember",
-  settings:"Your settings"
+  settings:"Your Meadow"
 };
 
-function navigationHTML() {
-  let previous = "";
-  return navigation.map(([id,icon,label,group]) => {
-    let heading = group && group!==previous
-      ? `<div class="nav-label">${group}</div>` : "";
-    previous = group || previous;
-    return heading + `<button class="nav ${currentPage===id?"active":""}"
-      onclick="go('${id}')">
-      <span class="nav-icon">${icon}</span>${label}
-    </button>`;
-  }).join("");
-}
-
 function render() {
+  if(currentPage!=="vision") {
+    visionFullscreen=false;
+    document.body.classList.remove("vision-mode");
+  }
+
+  const app=document.getElementById("app");
   if(!data.profile) return showWelcome();
 
-  document.getElementById("app").innerHTML = `
+  app.innerHTML=`
     <div class="layout">
       <aside class="sidebar">
         <div class="brand">Meadow</div>
-        <div class="tagline">a little space to grow</div>
-        ${navigationHTML()}
+        <div class="brand-sub">a little space to grow</div>
+        ${["YOUR SPACE","YOUR LIFE","MORE"].map(group=>`
+          <div class="nav-label">${group}</div>
+          ${navigation.filter(n=>n[3]===group).map(n=>`
+            <button class="nav-link ${currentPage===n[0]?"active":""}" onclick="go('${n[0]}')">
+              <span>${n[1]}</span><span>${n[2]}</span>
+            </button>`).join("")}
+        `).join("")}
       </aside>
+
       <main class="main">
         <header class="topbar">
           <div>
             <div class="eyebrow">YOUR LITTLE CORNER</div>
-            <h1>${titles[currentPage]}</h1>
+            <h1>${pageTitles[currentPage]}</h1>
             <div class="sub">${dateText()}</div>
           </div>
           <div class="sub">Hello, ${escapeHTML(data.profile.name)} ♡</div>
         </header>
+
         ${renderPage()}
         <footer>Made slowly, with love. Welcome to Meadow ♡</footer>
       </main>
@@ -602,7 +859,7 @@ function render() {
 }
 
 function go(page) {
-  currentPage = page;
+  currentPage=page;
   render();
 }
 
@@ -615,119 +872,85 @@ function renderPage() {
     journal:journalPage,
     vision:visionPage,
     wellbeing:wellbeingPage,
-    study:studyPage,
+    academics:academicsPage,
     writing:writingPage,
-    recipes:recipesPage,
+    kitchen:recipesPage,
     money:moneyPage,
     events:eventsPage,
     settings:settingsPage
   };
-  return pages[currentPage]();
-}
-
-function cardForm(title,content,handler) {
-  return `<div class="card">
-    <h2>${title}</h2>
-    <form onsubmit="return false">
-      ${content}
-      <div class="actions">
-        <button class="primary" type="button" onclick="${handler}(this)">Save</button>
-      </div>
-    </form>
-  </div>`;
+  return (pages[currentPage]||homePage)();
 }
 
 function homePage() {
-  const tasks = data.tasks.filter(t=>t.date===today());
-  const completed = tasks.filter(t=>t.done).length;
-  const minutes = data.study.reduce((sum,s)=>sum+(Number(s.minutes)||0),0);
+  const pending=data.tasks.filter(t=>!t.done).length;
+  const goals=data.goals.length;
+  const journal=data.journal.length;
+  const study=data.study.reduce((n,s)=>n+(Number(s.minutes)||0),0);
 
   return `<div class="grid">
-    <div class="card hero s12">
-      <div class="eyebrow">HELLO, ${escapeHTML(data.profile.name.toUpperCase())}</div>
-      <h2>Make room for the life you want.</h2>
-      <p>${escapeHTML(data.profile.intention || "You don't have to do everything today. One small step is enough.")}</p>
-    </div>
-
-    <div class="card s4">
-      <div class="sub">TODAY'S TASKS</div>
-      <div class="stat">${completed}/${tasks.length}</div>
-      <div class="sub">little things done</div>
-    </div>
-    <div class="card s4">
-      <div class="sub">GOALS</div>
-      <div class="stat">${data.goals.length}</div>
-      <div class="sub">things you're growing toward</div>
-    </div>
-    <div class="card s4">
-      <div class="sub">JOURNAL PAGES</div>
-      <div class="stat">${data.journal.length}</div>
-      <div class="sub">memories you've kept</div>
-    </div>
-
-    <div class="card s7">
-      <h2>Today's little list</h2>
-      ${tasks.length ? tasks.map(taskHTML).join("") : `<div class="empty">Nothing planned yet. Add a task in your planner ♡</div>`}
-      <button class="secondary" onclick="go('planner')">Open planner →</button>
-    </div>
-
-    <div class="card s5">
-      <h2>A gentle reminder</h2>
-      <p style="font:italic 21px 'Playfair Display';line-height:1.6">
-        You are allowed to grow at your own pace.
-      </p>
-      <p class="sub">${minutes} minutes of study time recorded so far.</p>
+    <div class="card s12 welcome-card">
+      <div class="eyebrow">A NEW DAY, A NEW LITTLE BEGINNING</div>
+      <h2 style="font-size:29px">Hello, ${escapeHTML(data.profile.name)} ♡</h2>
+      <p>${escapeHTML(data.profile.intention||"You don't have to have everything figured out. Just begin where you are.")}</p>
       <div class="actions">
+        <button class="primary" onclick="go('planner')">Plan my day →</button>
         <button class="secondary" onclick="go('journal')">Write a little →</button>
         <button class="secondary" onclick="go('vision')">Dream a little →</button>
       </div>
     </div>
-  </div>`;
-}
 
-function taskHTML(t) {
-  return `<div class="item">
-    <div class="item-main">
-      <label style="display:flex;align-items:center;gap:10px">
-        <input type="checkbox" style="width:auto" ${t.done?"checked":""}
-          onchange="toggleTask('${t.id}')">
-        <span style="${t.done?"text-decoration:line-through":""}">${escapeHTML(t.title)}</span>
-      </label>
+    <div class="card s4">
+      <div class="eyebrow">TO DO</div>
+      <div class="stat">${pending}</div>
+      <div class="sub">Tasks waiting for you</div>
     </div>
-    <button class="danger" onclick="removeItem('tasks','${t.id}')">×</button>
+    <div class="card s4">
+      <div class="eyebrow">YOUR GOALS</div>
+      <div class="stat">${goals}</div>
+      <div class="sub">Things you're growing towards</div>
+    </div>
+    <div class="card s4">
+      <div class="eyebrow">STUDY TIME</div>
+      <div class="stat">${study} min</div>
+      <div class="sub">Time you've invested</div>
+    </div>
+
+    <div class="card s6">
+      <h2>A gentle reminder</h2>
+      <p style="font:italic 19px 'Playfair Display',serif;color:var(--plum)">
+        "You are allowed to grow slowly. Even flowers take their time."
+      </p>
+    </div>
+    <div class="card s6">
+      <h2>Your little progress</h2>
+      <p class="sub">${journal} journal entries · ${data.habits.length} habits · ${data.vision.length} dreams collected</p>
+      <button class="secondary" onclick="go('goals')">Visit your goals →</button>
+    </div>
   </div>`;
 }
 
 function plannerPage() {
+  const list=data.tasks.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
   return `<div class="grid">
     ${cardForm("Add a task",
       field("Task","title","text","What needs doing?")+
-      field("Date","date","date","",today()),
+      field("Date","date","date","",today())+
+      selectField("Priority","priority",["Gentle","Normal","Important"]),
       "addTask")}
     <div class="card s8">
       <h2>Your tasks</h2>
-      ${data.tasks.length
-        ? data.tasks.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(t=>
-          `<div class="item">
-            <div class="item-main">
-              <b>${escapeHTML(t.title)}</b>
-              <small>${dateText(t.date)}</small>
-            </div>
-            <div class="item-actions">
-              <input style="width:auto" type="checkbox" ${t.done?"checked":""}
-                onchange="toggleTask('${t.id}')">
-              <button class="danger" onclick="removeItem('tasks','${t.id}')">×</button>
-            </div>
-          </div>`).join("")
-        : `<div class="empty">Your planner is waiting for its first task.</div>`}
-    </div>
-    <div class="card s12">
-      <h2>Weekly intention</h2>
-      <textarea id="weekly" placeholder="This week, I want to...">${escapeHTML(localStorage.getItem("meadow_weekly")||"")}</textarea>
-      <button class="primary" style="margin-top:10px"
-        onclick="localStorage.setItem('meadow_weekly',document.getElementById('weekly').value);alert('Saved ♡')">
-        Save intention
-      </button>
+      ${list.length?list.map(t=>`
+        <div class="item">
+          <div class="item-main">
+            <b>${escapeHTML(t.title)}</b>
+            <small>${dateText(t.date)} · ${escapeHTML(t.priority)}</small>
+          </div>
+          <div class="actions">
+            <button class="secondary" onclick="toggleTask('${t.id}')">${t.done?"Undo":"Done"}</button>
+            <button class="danger" onclick="removeItem('tasks','${t.id}')">×</button>
+          </div>
+        </div>`).join(""):`<div class="empty">A little space for your plans.</div>`}
     </div>
   </div>`;
 }
@@ -736,7 +959,10 @@ function addTask(button) {
   const f=button.closest("form");
   const title=read(f,"title");
   if(!title) return alert("Enter a task first.");
-  data.tasks.push({id:uid(),title,date:read(f,"date")||today(),done:false});
+  data.tasks.push({
+    id:uid(),title,date:read(f,"date")||today(),
+    priority:read(f,"priority"),done:false
+  });
   saveData();render();
 }
 
@@ -749,27 +975,27 @@ function toggleTask(id) {
 function goalsPage() {
   return `<div class="grid">
     ${cardForm("Add a goal",
-      field("Goal","title","text","Something you want to work toward")+
-      selectField("Category","category",["Health","Academics","Personal growth","Fitness","Writing","Money","Lifestyle","Travel","Other"])+
+      field("Goal","title","text","Something you want to work towards")+
+      selectField("Category","category",["Health","Academics","Personal growth","Writing","Money","Lifestyle","Other"])+
       field("Target date","date","date")+
       area("Why does this matter to you?","why","Your reason..."),
       "addGoal")}
     <div class="card s8">
       <h2>Your goals</h2>
-      ${data.goals.length?data.goals.map(g=>
-        `<div class="item">
+      ${data.goals.length?data.goals.map(g=>`
+        <div class="item">
           <div class="item-main">
             <b>${escapeHTML(g.title)}</b>
-            <small>${escapeHTML(g.category)} ${g.date?"· "+dateText(g.date):""}</small>
-            <div class="progress"><span style="width:${g.progress}%"></span></div>
-            <small>${g.progress}% complete · ${escapeHTML(g.why)}</small>
-            <div class="actions">
-              <button class="secondary" onclick="progressGoal('${g.id}')">+10% progress</button>
-              <button class="danger" onclick="removeItem('goals','${g.id}')">Delete</button>
+            <small>${escapeHTML(g.category)} · ${g.date?dateText(g.date):"No deadline"}</small>
+            <p class="sub">${escapeHTML(g.why)}</p>
+            <div style="height:7px;background:#f0e4e9;border-radius:9px;overflow:hidden">
+              <div style="height:100%;width:${g.progress||0}%;background:var(--mauve)"></div>
             </div>
+            <small>${g.progress||0}% complete</small>
+            <button class="secondary" onclick="progressGoal('${g.id}')">Add progress</button>
           </div>
-        </div>`).join("")
-      :`<div class="empty">Your goals will live here.</div>`}
+          <button class="danger" onclick="removeItem('goals','${g.id}')">×</button>
+        </div>`).join(""):`<div class="empty">Your goals deserve a little space.</div>`}
     </div>
   </div>`;
 }
@@ -777,7 +1003,7 @@ function goalsPage() {
 function addGoal(button) {
   const f=button.closest("form");
   const title=read(f,"title");
-  if(!title) return alert("Give your goal a name.");
+  if(!title) return alert("Enter a goal.");
   data.goals.push({
     id:uid(),title,category:read(f,"category"),
     date:read(f,"date"),why:read(f,"why"),progress:0
@@ -787,69 +1013,68 @@ function addGoal(button) {
 
 function progressGoal(id) {
   const g=data.goals.find(x=>x.id===id);
-  if(g) g.progress=Math.min(100,g.progress+10);
+  if(g) g.progress=Math.min(100,(Number(g.progress)||0)+10);
   saveData();render();
 }
 
 function habitsPage() {
+  const day=today();
+  const todayHabits=data.habits.filter(h=>h.date===day);
   return `<div class="grid">
-    ${cardForm("Start a habit",
-      field("Habit name","title","text","e.g. Read for 20 minutes"),
+    ${cardForm("Add a habit",
+      field("Habit","title","text","Read, stretch, walk..."),
       "addHabit")}
     <div class="card s8">
-      <h2>Your habits</h2>
-      ${data.habits.length?data.habits.map(h=>
-        `<div class="item">
+      <h2>Today's little habits</h2>
+      ${data.habits.length?data.habits.slice().reverse().map(h=>`
+        <div class="item">
           <div class="item-main">
             <b>${escapeHTML(h.title)}</b>
-            <small>${h.days?.[today()]?"Done today ♡":"A little practice every day"}</small>
+            <small>${dateText(h.date)}</small>
           </div>
-          <div class="item-actions">
-            <input type="checkbox" style="width:auto" ${h.days?.[today()]?"checked":""}
-              onchange="toggleHabit('${h.id}')">
-            <button class="danger" onclick="removeItem('habits','${h.id}')">×</button>
-          </div>
-        </div>`).join("")
-      :`<div class="empty">Add one tiny habit to begin.</div>`}
+          <button class="secondary" onclick="toggleHabit('${h.id}')">${h.done?"Done ♡":"Mark done"}</button>
+          <button class="danger" onclick="removeItem('habits','${h.id}')">×</button>
+        </div>`).join(""):`<div class="empty">Small habits make lovely beginnings.</div>`}
     </div>
   </div>`;
 }
 
 function addHabit(button) {
-  const title=read(button.closest("form"),"title");
-  if(!title) return alert("Enter a habit name.");
-  data.habits.push({id:uid(),title,days:{}});
+  const f=button.closest("form");
+  const title=read(f,"title");
+  if(!title) return alert("Enter a habit.");
+  data.habits.push({id:uid(),title,date:today(),done:false});
   saveData();render();
 }
 
 function toggleHabit(id) {
   const h=data.habits.find(x=>x.id===id);
-  if(!h.days) h.days={};
-  h.days[today()]=!h.days[today()];
+  if(h) h.done=!h.done;
   saveData();render();
 }
 
 function journalPage() {
   return `<div class="grid">
     ${cardForm("A new journal entry",
-      field("Title","title","text","A little memory...")+
+      field("Title","title","text","A little moment")+
       field("Date","date","date","",today())+
-      selectField("How are you feeling?","mood",["😊 Happy","🌷 Calm","🥹 Emotional","😴 Tired","🌧️ Low","✨ Excited","🤍 Grateful"])+
-      area("Write whatever is on your mind","body","Dear diary..."),
+      selectField("Mood","mood",["Happy","Calm","Grateful","Anxious","Sad","Excited","Tired","Reflective"])+
+      area("Your thoughts","body","Let it all out..."),
       "addJournal")}
     <div class="card s8">
       <h2>Your pages</h2>
-      ${data.journal.length?data.journal.slice().reverse().map(j=>
-        `<div class="item">
+      ${data.journal.length?data.journal.slice().reverse().map(j=>`
+        <div class="item">
           <div class="item-main">
-            <b>${escapeHTML(j.title||"Untitled entry")}</b>
+            <b>${escapeHTML(j.title)}</b>
             <small>${dateText(j.date)} · ${escapeHTML(j.mood)}</small>
             <div class="entry">${escapeHTML(j.body)}</div>
-            <button class="secondary" onclick="editJournal('${j.id}')">Edit entry</button>
           </div>
-          <button class="danger" onclick="removeItem('journal','${j.id}')">Delete</button>
-        </div>`).join("")
-      :`<div class="empty">Your story starts with one page.</div>`}
+          <div>
+            <button class="secondary" onclick="editJournal('${j.id}')">Edit</button>
+            <button class="danger" onclick="removeItem('journal','${j.id}')">×</button>
+          </div>
+        </div>`).join(""):`<div class="empty">Your thoughts have a home here.</div>`}
     </div>
   </div>`;
 }
@@ -874,100 +1099,188 @@ function editJournal(id) {
   saveData();render();
 }
 
+/* DREAMY VISION BOARD */
+
 function visionPage() {
-  return `<div class="grid">
-    <div class="card s12">
+  const boardClass=visionFullscreen
+    ?"vision-board-card vision-fullscreen"
+    :"vision-board-card";
+
+  return `<div class="grid vision-page">
+    <div class="card s12 vision-intro vision-upload">
+      <div class="eyebrow">A LITTLE DREAM SPACE</div>
       <h2>Collect little pieces of your future.</h2>
-      <p class="sub">Add pictures that remind you of the life you're building.</p>
+      <p class="sub">A place for the places, feelings, milestones and tiny details you're dreaming of.</p>
+
       <form id="visionForm" onsubmit="return false">
-        ${field("Caption","caption","text","What does this picture mean?")}
-        ${selectField("Category","category",["Health","Academics","Writing","Lifestyle","Travel","Dream home","Personal growth","Other"])}
-        <div class="field">
-          <label>Choose an image</label>
-          <input type="file" name="image" accept="image/*">
+        <div class="grid">
+          <div class="s6">
+            ${field("Caption","caption","text","What does this picture mean?")}
+          </div>
+          <div class="s6">
+            ${selectField("Category","category",[
+              "Health","Academics","Writing","Lifestyle","Travel",
+              "Dream home","Personal growth","Money","Dance","Other"
+            ])}
+          </div>
+          <div class="s12 field">
+            <label>Choose an image</label>
+            <input type="file" name="image" accept="image/*">
+          </div>
         </div>
-        <button class="primary" onclick="addVision()">Add to my board</button>
+        <div class="actions">
+          <button class="primary" type="button" onclick="addVision()">Add to my board ✧</button>
+        </div>
       </form>
     </div>
-    <div class="card s12">
-      <h2>Your vision board</h2>
-      <div class="photo-grid">
-        ${data.vision.length?data.vision.map(v=>
-          `<div class="photo">
-            <img src="${v.image}" alt="${escapeHTML(v.caption)}">
-            <div class="photo-content">
-              <b>${escapeHTML(v.caption)}</b>
-              <p class="sub">${escapeHTML(v.category)}</p>
-              <button class="danger" onclick="removeItem('vision','${v.id}')">Remove</button>
+
+    <div class="card s12 ${boardClass}" id="visionBoardPanel">
+      <div class="vision-heading">
+        <div>
+          <div class="eyebrow">THE LIFE YOU'RE GROWING INTO</div>
+          <h2>Your vision board</h2>
+          <p class="sub">Dream freely. Begin gently. Keep becoming.</p>
+        </div>
+
+        <div class="vision-controls">
+          <button class="secondary" onclick="toggleVisionFullscreen()">
+            ${visionFullscreen?"Exit full screen ↙":"Open dream mode ⛶"}
+          </button>
+          <button class="secondary" onclick="go('home')">Back home</button>
+        </div>
+      </div>
+
+      <div class="vision-board">
+        ${data.vision.length?data.vision.map(v=>`
+          <article class="vision-tile">
+            <img src="${v.image}" alt="${escapeHTML(v.caption||"Vision board inspiration")}" loading="lazy">
+            <div class="vision-tile-caption">
+              <b>${escapeHTML(v.caption||"A little inspiration")}</b>
+              <p>${escapeHTML(v.category||"A dream")}${v.quote?` · ${escapeHTML(v.quote)}`:""}</p>
+              <div class="vision-tile-actions">
+                <button class="secondary" onclick="editVision('${v.id}')">Edit</button>
+                <button class="danger" onclick="removeItem('vision','${v.id}')">Remove</button>
+              </div>
             </div>
-          </div>`).join("")
-        :`<div class="empty">Your board is a blank canvas. Add your first inspiration.</div>`}
+          </article>`).join("")
+        :`
+          <div class="vision-empty">
+            <div class="sparkle">✧</div>
+            <h3>Your dreams are welcome here.</h3>
+            <p>Add your first image and begin collecting little reminders of the life you want.</p>
+          </div>
+        `}
+      </div>
+
+      <div class="vision-quote">
+        “Let the things you love remind you of where you're going.”
       </div>
     </div>
+
+    ${visionFullscreen?`
+      <button class="primary vision-exit" onclick="toggleVisionFullscreen()">Exit dream mode ✕</button>
+    `:""}
   </div>`;
 }
 
-async function addVision() {
-  const f=document.getElementById("visionForm");
-  const file=f.querySelector('[name="image"]').files[0];
-  if(!file) return alert("Choose an image first.");
-  if(!file.type.startsWith("image/")) return alert("Please choose an image.");
-  try {
-    const image=await compressImage(file);
-    data.vision.push({
-      id:uid(),caption:read(f,"caption")||"A little inspiration",
-      category:read(f,"category"),image
-    });
-    saveData();render();
-  } catch(e) {
-    alert("Couldn't load that image. Try another one.");
-  }
+function toggleVisionFullscreen() {
+  visionFullscreen=!visionFullscreen;
+  document.body.classList.toggle("vision-mode",visionFullscreen);
+  render();
+}
+
+function editVision(id) {
+  const item=data.vision.find(v=>v.id===id);
+  if(!item) return;
+
+  const caption=prompt("Caption:",item.caption||"");
+  if(caption===null) return;
+
+  const category=prompt("Category:",item.category||"");
+  if(category===null) return;
+
+  item.caption=caption.trim()||"A little inspiration";
+  item.category=category.trim()||"A dream";
+  saveData();render();
 }
 
 function compressImage(file) {
   return new Promise((resolve,reject)=>{
     const reader=new FileReader();
-    reader.onerror=reject;
+
     reader.onload=()=>{
       const img=new Image();
-      img.onerror=reject;
+
       img.onload=()=>{
+        const max=1000;
+        const scale=Math.min(1,max/Math.max(img.width,img.height));
         const canvas=document.createElement("canvas");
-        const scale=Math.min(1,1000/Math.max(img.width,img.height));
-        canvas.width=img.width*scale;
-        canvas.height=img.height*scale;
-        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-        resolve(canvas.toDataURL("image/jpeg",.75));
+
+        canvas.width=Math.round(img.width*scale);
+        canvas.height=Math.round(img.height*scale);
+
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+        resolve(canvas.toDataURL("image/jpeg",.78));
       };
+
+      img.onerror=reject;
       img.src=reader.result;
     };
+
+    reader.onerror=reject;
     reader.readAsDataURL(file);
   });
 }
 
+async function addVision() {
+  const f=document.getElementById("visionForm");
+  const file=f.querySelector('[name="image"]').files[0];
+
+  if(!file) return alert("Choose an image first.");
+  if(!file.type.startsWith("image/")) return alert("Please choose an image.");
+
+  try {
+    const image=await compressImage(file);
+
+    data.vision.push({
+      id:uid(),
+      caption:read(f,"caption")||"A little inspiration",
+      category:read(f,"category"),
+      image
+    });
+
+    saveData();
+    render();
+  } catch(e) {
+    alert("Couldn't load that image. Try another one.");
+  }
+}
+
+/* WELLBEING */
+
 function wellbeingPage() {
   return `<div class="grid">
-    ${cardForm("Today's check-in",
+    ${cardForm("A little check-in",
       field("Date","date","date","",today())+
-      selectField("Mood","mood",["😊 Good","🌷 Calm","🥹 Emotional","😴 Tired","🌧️ Low","✨ Excited"])+
-      selectField("Energy","energy",["Low","A little low","Okay","Good","Full of energy"])+
-      field("Movement today","movement","text","Walk, dance, stretch...")+
-      field("Hydration note","water","text","How did hydration go?")+
-      area("A note to yourself","note","How are you really doing?"),
+      selectField("Mood","mood",["Happy","Calm","Okay","Anxious","Sad","Tired","Excited"])+
+      selectField("Energy","energy",["Low","Medium","High"])+
+      selectField("Movement","movement",["Rest day","Walk","Stretching","Strength","Dance","Other"])+
+      selectField("Water","water",["Less than 1 litre","1–2 litres","2–3 litres","More than 3 litres"])+
+      area("A note to yourself","notes","How are you feeling?"),
       "addWellbeing")}
     <div class="card s8">
-      <h2>Past check-ins</h2>
-      ${data.wellbeing.length?data.wellbeing.slice().reverse().map(w=>
-        `<div class="item">
+      <h2>Your check-ins</h2>
+      ${data.wellbeing.length?data.wellbeing.slice().reverse().map(w=>`
+        <div class="item">
           <div class="item-main">
-            <b>${escapeHTML(w.mood)} · ${escapeHTML(w.energy)}</b>
-            <small>${dateText(w.date)} · ${escapeHTML(w.movement)}</small>
-            <small>Hydration: ${escapeHTML(w.water)}</small>
-            <div class="entry">${escapeHTML(w.note)}</div>
+            <b>${dateText(w.date)} · ${escapeHTML(w.mood)}</b>
+            <small>Energy: ${escapeHTML(w.energy)} · Movement: ${escapeHTML(w.movement)} · Water: ${escapeHTML(w.water)}</small>
+            <div class="entry">${escapeHTML(w.notes)}</div>
           </div>
           <button class="danger" onclick="removeItem('wellbeing','${w.id}')">×</button>
-        </div>`).join("")
-      :`<div class="empty">Your check-ins will appear here.</div>`}
+        </div>`).join(""):`<div class="empty">A gentle check-in can help you notice how you're doing.</div>`}
     </div>
   </div>`;
 }
@@ -978,26 +1291,30 @@ function addWellbeing(button) {
     id:uid(),date:read(f,"date")||today(),
     mood:read(f,"mood"),energy:read(f,"energy"),
     movement:read(f,"movement"),water:read(f,"water"),
-    note:read(f,"note")
+    notes:read(f,"notes")
   });
   saveData();render();
 }
 
-function studyPage() {
+/* ACADEMICS */
+
+function academicsPage() {
   const total=data.study.reduce((n,s)=>n+(Number(s.minutes)||0),0);
+
   return `<div class="grid">
     ${cardForm("Log a study session",
       field("Subject / topic","topic","text","What did you study?")+
+      field("Minutes studied","minutes","number","45")+
       field("Date","date","date","",today())+
-      field("Minutes studied","minutes","number","e.g. 45")+
-      area("Notes","notes","What did you learn?"),
+      area("Notes","notes","What did you cover?"),
       "addStudy")}
     <div class="card s8">
-      <h2>Study history</h2>
+      <div class="eyebrow">YOUR STUDY HOURS</div>
       <div class="stat">${total} min</div>
       <div class="sub">Total time recorded</div>
-      ${data.study.slice().reverse().map(s=>
-        `<div class="item">
+      <h2 style="margin-top:20px">Study history</h2>
+      ${data.study.slice().reverse().map(s=>`
+        <div class="item">
           <div class="item-main">
             <b>${escapeHTML(s.topic)}</b>
             <small>${dateText(s.date)} · ${s.minutes} minutes</small>
@@ -1013,12 +1330,21 @@ function addStudy(button) {
   const f=button.closest("form");
   const topic=read(f,"topic");
   const minutes=Number(read(f,"minutes"));
-  if(!topic||!minutes||minutes<1) return alert("Enter a topic and a valid number of minutes.");
+
+  if(!topic||!minutes||minutes<1) {
+    return alert("Enter a topic and a valid number of minutes.");
+  }
+
   data.study.push({
-    id:uid(),topic,minutes,date:read(f,"date")||today(),notes:read(f,"notes")
+    id:uid(),topic,minutes,
+    date:read(f,"date")||today(),
+    notes:read(f,"notes")
   });
+
   saveData();render();
 }
+
+/* WRITING */
 
 function writingPage() {
   return `<div class="grid">
@@ -1030,8 +1356,8 @@ function writingPage() {
       "addWriting")}
     <div class="card s8">
       <h2>Your stories</h2>
-      ${data.writing.length?data.writing.map(w=>
-        `<div class="item">
+      ${data.writing.length?data.writing.map(w=>`
+        <div class="item">
           <div class="item-main">
             <b>${escapeHTML(w.title)}</b>
             <small>${escapeHTML(w.status)} · ${Number(w.words)||0} words</small>
@@ -1048,12 +1374,17 @@ function addWriting(button) {
   const f=button.closest("form");
   const title=read(f,"title");
   if(!title) return alert("Enter a project title.");
+
   data.writing.push({
     id:uid(),title,status:read(f,"status"),
-    words:Number(read(f,"words"))||0,notes:read(f,"notes")
+    words:Number(read(f,"words"))||0,
+    notes:read(f,"notes")
   });
+
   saveData();render();
 }
+
+/* KITCHEN */
 
 function recipesPage() {
   return `<div class="grid">
@@ -1064,8 +1395,8 @@ function recipesPage() {
       "addRecipe")}
     <div class="card s8">
       <h2>Your recipe book</h2>
-      ${data.recipes.length?data.recipes.map(r=>
-        `<div class="item">
+      ${data.recipes.length?data.recipes.map(r=>`
+        <div class="item">
           <div class="item-main">
             <b>${escapeHTML(r.title)}</b>
             <small>${escapeHTML(r.ingredients)}</small>
@@ -1082,54 +1413,319 @@ function addRecipe(button) {
   const f=button.closest("form");
   const title=read(f,"title");
   if(!title) return alert("Enter a recipe name.");
+
   data.recipes.push({
-    id:uid(),title,ingredients:read(f,"ingredients"),notes:read(f,"notes")
+    id:uid(),title,
+    ingredients:read(f,"ingredients"),
+    notes:read(f,"notes")
   });
+
   saveData();render();
 }
 
-function moneyPage() {
-  const income=data.money.filter(x=>x.type==="Income")
-    .reduce((a,x)=>a+Number(x.amount),0);
-  const expenses=data.money.filter(x=>x.type==="Expense")
-    .reduce((a,x)=>a+Number(x.amount),0);
+/* MONEY — LEDGER */
 
-  return `<div class="grid">
-    <div class="card s4"><div class="sub">INCOME</div><div class="stat">₹${income.toFixed(2)}</div></div>
-    <div class="card s4"><div class="sub">EXPENSES</div><div class="stat">₹${expenses.toFixed(2)}</div></div>
-    <div class="card s4"><div class="sub">BALANCE</div><div class="stat">₹${(income-expenses).toFixed(2)}</div></div>
-    ${cardForm("Add a transaction",
-      field("Description","title","text","What was it for?")+
-      field("Amount (₹)","amount","number","0")+
-      selectField("Type","type",["Expense","Income"])+
-      field("Date","date","date","",today()),
-      "addMoney")}
-    <div class="card s8">
-      <h2>Transactions</h2>
-      ${data.money.slice().reverse().map(m=>
-        `<div class="item">
-          <div class="item-main">
-            <b>${escapeHTML(m.title)}</b>
-            <small>${dateText(m.date)} · ${escapeHTML(m.type)}</small>
+function moneyEntries() {
+  return data.money.map(m=>{
+    if(m.credit!==undefined || m.debit!==undefined || m.investment!==undefined) return m;
+
+    const amount=Number(m.amount)||0;
+
+    return {
+      ...m,
+      expenses:m.title||"",
+      credit:m.type==="Income"?amount:0,
+      debit:m.type==="Expense"?amount:0,
+      investment:0,
+      mode:m.mode||"Not specified",
+      remarks:m.remarks||""
+    };
+  });
+}
+
+function moneyLedgerRows() {
+  let balance=0;
+
+  const sorted=moneyEntries().slice().sort((a,b)=>
+    (a.date||"").localeCompare(b.date||"") ||
+    String(a.id).localeCompare(String(b.id))
+  );
+
+  const balances={};
+
+  sorted.forEach(m=>{
+    balance +=
+      (Number(m.credit)||0) -
+      (Number(m.debit)||0) -
+      (Number(m.investment)||0);
+
+    balances[m.id]=balance;
+  });
+
+  return {sorted,balances,balance};
+}
+
+function moneyPage() {
+  const {sorted,balances,balance}=moneyLedgerRows();
+
+  const totalCredit=sorted.reduce((n,m)=>n+(Number(m.credit)||0),0);
+  const totalDebit=sorted.reduce((n,m)=>n+(Number(m.debit)||0),0);
+  const totalInvested=sorted.reduce((n,m)=>n+(Number(m.investment)||0),0);
+
+  const moneyOptions=[
+    "Cash","UPI","Debit card","Credit card",
+    "Net banking","Bank transfer","Cheque","Wallet","Other"
+  ];
+
+  const rows=sorted.slice().reverse();
+
+  return `
+  <div class="money-stat-grid">
+    <div class="money-stat-card">
+      <div class="sub">TOTAL CREDIT</div>
+      <div class="stat">₹${totalCredit.toFixed(2)}</div>
+    </div>
+    <div class="money-stat-card">
+      <div class="sub">TOTAL DEBIT</div>
+      <div class="stat">₹${totalDebit.toFixed(2)}</div>
+    </div>
+    <div class="money-stat-card">
+      <div class="sub">INVESTED</div>
+      <div class="stat">₹${totalInvested.toFixed(2)}</div>
+    </div>
+    <div class="money-stat-card">
+      <div class="sub">CURRENT BALANCE</div>
+      <div class="stat">₹${balance.toFixed(2)}</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card money-entry">
+      <div class="eyebrow">MONEY JOURNAL</div>
+      <h2>Add a transaction</h2>
+
+      <form id="moneyForm" onsubmit="return false">
+        <div class="money-form-grid">
+          <div class="wide">
+            ${field("Date","date","date","",today())}
           </div>
-          <b>₹${Number(m.amount).toFixed(2)}</b>
-          <button class="danger" onclick="removeItem('money','${m.id}')">×</button>
-        </div>`).join("")||`<div class="empty">Your money log is empty.</div>`}
+
+          <div class="wide">
+            ${field("Expenses / description","expenses","text","What was this transaction for?")}
+          </div>
+
+          ${field("Amount credit (₹)","credit","number","0")}
+          ${field("Amount debit (₹)","debit","number","0")}
+
+          <div class="wide">
+            ${field("Investments (₹)","investment","number","0")}
+          </div>
+
+          <div class="wide">
+            ${selectField("Mode of transactions","mode",moneyOptions)}
+          </div>
+
+          <div class="wide">
+            ${area("Remarks","remarks","Optional notes or details...")}
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="button" onclick="addMoney(this)">Save transaction ♡</button>
+        </div>
+      </form>
+
+      <p class="money-note">
+        Enter a value in credit, debit or investments.
+        Investments are treated as money allocated out of your available balance.
+      </p>
+    </div>
+
+    <div class="card money-ledger">
+      <div class="money-toolbar">
+        <div>
+          <div class="eyebrow">YOUR RECORDS</div>
+          <h2 style="margin:3px 0">Money ledger</h2>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="moneySearch" type="search"
+            placeholder="Search remarks or expenses..."
+            oninput="filterMoneyRows()"
+            aria-label="Search transactions">
+          <button class="secondary" onclick="exportMoneyCSV()">Export CSV ↓</button>
+        </div>
+      </div>
+
+      <div class="money-table-wrap">
+        <table class="money-table" id="moneyTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Expenses</th>
+              <th>Amount credit</th>
+              <th>Amount Debit</th>
+              <th>Investments</th>
+              <th>Mode of Transactions</th>
+              <th>Remarks</th>
+              <th>Total Balance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="moneyTableBody">
+            ${rows.length?rows.map(m=>`
+              <tr data-search="${escapeHTML([m.expenses,m.remarks,m.mode].join(" ").toLowerCase())}">
+                <td>${dateText(m.date)}</td>
+                <td>${escapeHTML(m.expenses||m.title||"—")}</td>
+                <td class="numeric">${Number(m.credit)?"₹"+Number(m.credit).toFixed(2):"—"}</td>
+                <td class="numeric">${Number(m.debit)?"₹"+Number(m.debit).toFixed(2):"—"}</td>
+                <td class="numeric">${Number(m.investment)?"₹"+Number(m.investment).toFixed(2):"—"}</td>
+                <td>${escapeHTML(m.mode||"—")}</td>
+                <td>${escapeHTML(m.remarks||"—")}</td>
+                <td class="numeric balance">₹${Number(balances[m.id]||0).toFixed(2)}</td>
+                <td class="row-actions">
+                  <button class="secondary" onclick="editMoney('${m.id}')">Edit</button>
+                  <button class="danger" onclick="removeItem('money','${m.id}')">×</button>
+                </td>
+              </tr>
+            `).join(""):`
+              <tr>
+                <td colspan="9">
+                  <div class="empty">Your money ledger is waiting for its first entry.</div>
+                </td>
+              </tr>
+            `}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="money-note">
+        Running balance = previous balance + credit − debit − investments.
+        Scroll sideways to see every column on smaller screens.
+      </p>
     </div>
   </div>`;
 }
 
 function addMoney(button) {
   const f=button.closest("form");
-  const amount=Number(read(f,"amount"));
-  const title=read(f,"title");
-  if(!title||!Number.isFinite(amount)||amount<=0) return alert("Enter a description and a valid amount.");
+
+  const expenses=read(f,"expenses");
+  const credit=Number(read(f,"credit"))||0;
+  const debit=Number(read(f,"debit"))||0;
+  const investment=Number(read(f,"investment"))||0;
+
+  if(!expenses) return alert("Please add a short description for this transaction.");
+
+  if([credit,debit,investment].some(n=>!Number.isFinite(n)||n<0)) {
+    return alert("Amounts must be zero or more.");
+  }
+
+  if(credit===0&&debit===0&&investment===0) {
+    return alert("Enter an amount in credit, debit or investments.");
+  }
+
   data.money.push({
-    id:uid(),title,amount,type:read(f,"type"),
-    date:read(f,"date")||today()
+    id:uid(),
+    date:read(f,"date")||today(),
+    expenses,
+    credit,
+    debit,
+    investment,
+    mode:read(f,"mode"),
+    remarks:read(f,"remarks")
   });
+
   saveData();render();
 }
+
+function editMoney(id) {
+  const m=moneyEntries().find(x=>x.id===id);
+  if(!m) return;
+
+  const expenses=prompt("Expenses / description:",m.expenses||m.title||"");
+  if(expenses===null) return;
+
+  const credit=prompt("Amount credit:",Number(m.credit)||0);
+  if(credit===null) return;
+
+  const debit=prompt("Amount debit:",Number(m.debit)||0);
+  if(debit===null) return;
+
+  const investment=prompt("Investments:",Number(m.investment)||0);
+  if(investment===null) return;
+
+  const mode=prompt("Mode of transactions:",m.mode||"Not specified");
+  if(mode===null) return;
+
+  const remarks=prompt("Remarks:",m.remarks||"");
+  if(remarks===null) return;
+
+  const values=[
+    Number(credit)||0,
+    Number(debit)||0,
+    Number(investment)||0
+  ];
+
+  if(values.some(n=>!Number.isFinite(n)||n<0)||values.every(n=>n===0)) {
+    return alert("Please enter valid non-negative amounts, with at least one amount above zero.");
+  }
+
+  const target=data.money.find(x=>x.id===id);
+
+  Object.assign(target,{
+    expenses:expenses.trim(),
+    credit:values[0],
+    debit:values[1],
+    investment:values[2],
+    mode:mode.trim(),
+    remarks:remarks.trim()
+  });
+
+  saveData();render();
+}
+
+function filterMoneyRows() {
+  const query=(document.getElementById("moneySearch")?.value||"").toLowerCase();
+
+  document.querySelectorAll("#moneyTableBody tr[data-search]").forEach(row=>{
+    row.style.display=row.dataset.search.includes(query)?"":"none";
+  });
+}
+
+function exportMoneyCSV() {
+  const {sorted,balances}=moneyLedgerRows();
+
+  const headers=[
+    "Date","Expenses","Amount credit","Amount Debit",
+    "Investments","Mode of Transactions","Remarks","Total Balance"
+  ];
+
+  const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+
+  const lines=[
+    headers,
+    ...sorted.map(m=>[
+      m.date,m.expenses||m.title,m.credit||0,m.debit||0,
+      m.investment||0,m.mode,m.remarks,
+      Number(balances[m.id]||0).toFixed(2)
+    ])
+  ].map(row=>row.map(quote).join(","));
+
+  const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{
+    type:"text/csv;charset=utf-8"
+  });
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="meadow-money-ledger.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* EVENTS */
 
 function eventsPage() {
   return `<div class="grid">
@@ -1140,8 +1736,8 @@ function eventsPage() {
       "addEvent")}
     <div class="card s8">
       <h2>Dates to remember</h2>
-      ${data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>
-        `<div class="item">
+      ${data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`
+        <div class="item">
           <div class="item-main">
             <b>${escapeHTML(e.title)}</b>
             <small>${dateText(e.date)}</small>
@@ -1156,12 +1752,20 @@ function eventsPage() {
 function addEvent(button) {
   const f=button.closest("form");
   const title=read(f,"title");
+
   if(!title) return alert("Enter an event name.");
+
   data.events.push({
-    id:uid(),title,date:read(f,"date")||today(),notes:read(f,"notes")
+    id:uid(),
+    title,
+    date:read(f,"date")||today(),
+    notes:read(f,"notes")
   });
+
   saveData();render();
 }
+
+/* SETTINGS */
 
 function settingsPage() {
   return `<div class="grid">
@@ -1171,6 +1775,7 @@ function settingsPage() {
       <p class="sub">${escapeHTML(data.profile.chapter||"")}</p>
       <button class="secondary" onclick="editProfile()">Edit profile</button>
     </div>
+
     <div class="card s6">
       <h2>Your data</h2>
       <p class="sub">Export a backup or restore one you saved earlier.</p>
@@ -1183,6 +1788,7 @@ function settingsPage() {
         </label>
       </div>
     </div>
+
     <div class="card s12">
       <h2>About Meadow</h2>
       <p class="sub">Your personal planner, journal and vision board. Your information is stored locally in this browser.</p>
@@ -1195,43 +1801,58 @@ function settingsPage() {
 function editProfile() {
   const name=prompt("What should Meadow call you?",data.profile.name);
   if(name===null||!name.trim()) return;
+
   data.profile.name=name.trim();
   saveData();render();
 }
 
 function exportData() {
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const blob=new Blob([JSON.stringify(data,null,2)],{
+    type:"application/json"
+  });
+
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
-  a.href=url;a.download="meadow-backup.json";a.click();
+  a.href=url;
+  a.download="meadow-backup.json";
+  a.click();
   URL.revokeObjectURL(url);
 }
 
 function importData(input) {
   const file=input.files[0];
   if(!file) return;
+
   const reader=new FileReader();
+
   reader.onload=()=>{
     try {
       const imported=JSON.parse(reader.result);
+
       if(!imported||typeof imported!=="object"||!imported.profile) {
         throw new Error("Invalid backup");
       }
+
       if(!confirm("Import this backup? It will replace the current Meadow data.")) return;
+
       data={...emptyData(),...imported};
       saveData();render();
+
       alert("Your backup has been restored ♡");
     } catch(e) {
       alert("That file doesn't look like a valid Meadow backup.");
     }
   };
+
   reader.readAsText(file);
 }
 
 function clearData() {
   if(!confirm("This will permanently clear your Meadow data in this browser. Export a backup first if you need one. Continue?")) return;
+
   localStorage.removeItem(STORAGE_KEY);
   localStorage.removeItem("meadow_weekly");
+
   data=emptyData();
   currentPage="home";
   render();
@@ -1239,6 +1860,7 @@ function clearData() {
 
 function removeItem(collection,id) {
   if(!confirm("Remove this item?")) return;
+
   data[collection]=data[collection].filter(x=>x.id!==id);
   saveData();render();
 }
