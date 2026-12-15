@@ -354,27 +354,34 @@ footer {
 
 .mobile-only { display:none; }
 
-/* Wellbeing layout: readable check-in form beside wider history panel */
-.wellbeing-grid {
+/* Shared panel layout across every page that has an entry form + history/list. */
+.grid:has(> .form-card) {
   display:grid;
   grid-template-columns:minmax(280px,1fr) minmax(0,2fr);
   align-items:stretch;
   gap:17px;
 }
-.wellbeing-grid > .form-card,
-.wellbeing-grid > .card {
-  grid-column:auto;
+.grid:has(> .form-card) > .form-card {
+  grid-column:1;
+  width:100%;
+  min-width:0;
+  align-self:start;
+}
+.grid:has(> .form-card) > .card:not(.form-card) {
+  grid-column:2;
   width:100%;
   min-width:0;
 }
-.wellbeing-grid form,
-.wellbeing-grid .field,
-.wellbeing-grid input,
-.wellbeing-grid select,
-.wellbeing-grid textarea {
+.grid:has(> .form-card) form,
+.grid:has(> .form-card) .field,
+.grid:has(> .form-card) input,
+.grid:has(> .form-card) select,
+.grid:has(> .form-card) textarea {
   min-width:0;
   max-width:100%;
 }
+.form-card h2 { overflow-wrap:anywhere; }
+.form-card .actions { position:relative; }
 
 /* Money tracker */
 .form-card,.form-card form,.form-card .field,
@@ -792,7 +799,9 @@ body.vision-mode .vision-board { columns:4 230px; }
 }
 
 @media(max-width:850px) {
-  .wellbeing-grid { grid-template-columns:minmax(0,1fr); }
+  .grid:has(> .form-card) { grid-template-columns:minmax(0,1fr); }
+  .grid:has(> .form-card) > .form-card,
+  .grid:has(> .form-card) > .card:not(.form-card) { grid-column:1; }
   body { background-attachment:scroll; background-position:center top; }
   .sidebar {
     inset:auto 0 0 0;
@@ -836,6 +845,77 @@ body.vision-mode .vision-board { columns:4 230px; }
     to { opacity:1; transform:translateY(0); }
   }
 }
+
+
+/* Accessibility polish: stronger contrast, clearer colours and larger type */
+:root {
+  --paper: rgba(255,250,249,.97);
+  --paper-solid: #fffaf9;
+  --rose: #c98296;
+  --pink: #e8b9c5;
+  --mauve: #965b76;
+  --plum: #503047;
+  --ink: #302630;
+  --muted: #695762;
+  --line: #d8bfc9;
+  --lavender: #e4d5e9;
+  --peach: #f0cbb8;
+  --gold: #a77a3f;
+  --shadow: 0 12px 35px rgba(54,29,46,.13);
+}
+
+body { font-size:16px; line-height:1.6; }
+p { line-height:1.7; }
+h1 { font-size:39px; }
+h2 { font-size:28px; }
+h3 { font-size:21px; }
+.eyebrow { color:#81435f; font-size:12px; font-weight:700; letter-spacing:2px; }
+.muted,.sub { color:#695762; font-size:14px; }
+label { color:#594653; font-size:14px; font-weight:600; }
+input,textarea,select { font-size:15px; border-color:#c9a9b7; }
+input::placeholder,textarea::placeholder { color:#81717a; opacity:1; }
+button.primary { background:#503047; font-size:15px; font-weight:700; }
+button.primary:hover { background:#70445f; }
+button.secondary { background:#e4d5e9; color:#43283f; font-size:14px; font-weight:700; border:1px solid #cbb5d2; }
+button.danger { background:#f4dadd; color:#7d3045; font-size:14px; font-weight:700; }
+.card,.topbar,.welcome-card { border-color:rgba(121,75,99,.24); }
+.sidebar { background:rgba(255,248,248,.98); border-right-color:#d8bfc9; }
+.nav { color:#392735; font-size:15px; font-weight:600; }
+.nav:hover,.nav.active { background:#e8d4df; color:#301d2c; }
+.nav-icon { color:#503047; }
+.nav-label { color:#765366; font-size:12px; font-weight:700; letter-spacing:1.5px; }
+.tagline { color:#695762; font-size:14px; }
+.card h2,.card h3 { color:#392638; }
+.topbar h1 { color:#392638; }
+small { font-size:13px; color:#695762; }
+th,td { font-size:14px; }
+/* Make the local-storage notice prominent and easy to read. */
+footer { padding:30px 22px; font-size:15px; line-height:1.65; }
+.footer-brand { font-size:16px; font-weight:700; margin-bottom:12px; }
+.footer-warning {
+  display:block;
+  max-width:900px;
+  margin:0 auto;
+  padding:14px 20px;
+  border:1px solid rgba(255,238,244,.7);
+  border-radius:14px;
+  background:rgba(55,29,48,.42);
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.65;
+  letter-spacing:.1px;
+}
+@media(max-width:600px) {
+  footer { padding:24px 14px; }
+  .footer-warning { font-size:15px; padding:13px 14px; }
+}
+@media(max-width:850px) {
+  .nav { font-size:12px; font-weight:700; }
+  .nav-icon { font-size:19px; }
+  .topbar h1 { font-size:27px; }
+}
+
 </style>
 </head>
 
@@ -864,7 +944,8 @@ function emptyData() {
     recipes:[],
     events:[],
     customSections:[],
-    hiddenPages:[]
+    hiddenPages:[],
+    optionalSpacesDefaultApplied:false
   };
 }
 
@@ -874,9 +955,19 @@ function loadData() {
     const result={...emptyData(),...(saved||{})};
     result.customSections=Array.isArray(result.customSections)?result.customSections:[];
     result.hiddenPages=Array.isArray(result.hiddenPages)?result.hiddenPages:[];
+    // Writing and Kitchen start as optional spaces, but remain available in Settings.
+    if(!result.optionalSpacesDefaultApplied) {
+      for(const id of ["writing","recipes"]) {
+        if(!result.hiddenPages.includes(id)) result.hiddenPages.push(id);
+      }
+      result.optionalSpacesDefaultApplied=true;
+    }
     return result;
   } catch(e) {
-    return emptyData();
+    const result=emptyData();
+    result.hiddenPages=["writing","recipes"];
+    result.optionalSpacesDefaultApplied=true;
+    return result;
   }
 }
 
@@ -1047,7 +1138,7 @@ function render() {
           <div class="sub">Hello, ${escapeHTML(data.profile.name)} ♡</div>
         </header>
         ${renderPage()}
-        <footer>Made slowly, with love. Welcome to Meadow ♡</footer>
+        <footer><div class="footer-brand">Made slowly, with love. Welcome to Meadow ♡</div><div class="footer-warning">Your entries are saved in this browser’s local storage. They are not synced across devices — export a backup in Settings to keep a copy.</div></footer>
       </main>
     </div>`;
 }
@@ -1078,7 +1169,7 @@ function renderPage() {
 }
 
 function cardForm(title,content,handler) {
-  return `<div class="card form-card">
+  return `<div class="card form-card s4">
     <h2>${title}</h2>
     <form onsubmit="return false">
       ${content}
@@ -1712,7 +1803,7 @@ function compressImage(file) {
 /* WELLBEING */
 
 function wellbeingPage() {
-  return `<div class="grid wellbeing-grid">
+  return `<div class="grid" id="wellbeing-layout">
     ${cardForm("Today's check-in",
       field("Date","date","date","",today())+
       selectField("Mood","mood",["😊 Good","🌷 Calm","🥹 Emotional","😴 Tired","🌧️ Low","✨ Excited"])+
@@ -2164,7 +2255,15 @@ function addEvent(button) {
 /* SETTINGS + CUSTOM SPACES */
 
 function settingsPage() {
-  const modules=navigation.filter(([id])=>id!=="home"&&id!=="settings");
+  const modules=navigation.filter(([id])=>id!=="home"&&id!=="settings"&&id!=="writing"&&id!=="recipes");
+  const optionalModules=navigation.filter(([id])=>id==="writing"||id==="recipes");
+  const moduleOptions=list=>list.map(([id,icon,label])=>`
+        <div class="settings-module">
+          <label for="mod_${id}">${icon} &nbsp; ${label}</label>
+          <input id="mod_${id}" type="checkbox"
+            ${data.hiddenPages.includes(id)?"":"checked"}
+            onchange="toggleModule('${id}',this.checked)">
+        </div>`).join("");
 
   return `<div class="grid">
     <div class="card s6">
@@ -2193,13 +2292,11 @@ function settingsPage() {
       <p class="sub">Keep the spaces you use, hide the ones you don't need, and create new spaces for your own hobbies and interests.</p>
       <h3>Choose your default spaces</h3>
 
-      ${modules.map(([id,icon,label])=>`
-        <div class="settings-module">
-          <label for="mod_${id}">${icon} &nbsp; ${label}</label>
-          <input id="mod_${id}" type="checkbox"
-            ${data.hiddenPages.includes(id)?"":"checked"}
-            onchange="toggleModule('${id}',this.checked)">
-        </div>`).join("")}
+      ${moduleOptions(modules)}
+
+      <h3 style="margin-top:22px">Optional spaces</h3>
+      <p class="sub">Writing and Kitchen are tucked away by default. Turn either one on whenever you want it in your sidebar.</p>
+      ${moduleOptions(optionalModules)}
 
       <p class="sub">Hiding a space does not delete its saved information. You can bring it back any time.</p>
     </div>
@@ -2241,7 +2338,7 @@ function settingsPage() {
 
     <div class="card s12">
       <h2>About Meadow</h2>
-      <p class="sub">Your personal planner, journal and vision board. Your information is stored locally in this browser. There is no login or cloud synchronisation. Export backups regularly.</p>
+      <p class="sub">Meadow saves your entries in this browser’s local storage on this website. Your information stays in this browser and is not uploaded to a cloud account or automatically synced to other browsers or devices. Clearing this website’s browser data can erase your entries, so export a backup regularly from Settings.</p>
       <button class="danger" onclick="clearData()">Clear all Meadow data</button>
     </div>
   </div>`;
