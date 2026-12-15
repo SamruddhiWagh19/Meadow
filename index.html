@@ -916,6 +916,34 @@ footer { padding:30px 22px; font-size:15px; line-height:1.65; }
   .topbar h1 { font-size:27px; }
 }
 
+
+/* Planner calendar */
+.planner-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.planner-switch{display:flex;gap:7px;background:#f2e8ee;padding:5px;border-radius:12px}
+.planner-switch button{border:0;background:transparent;color:var(--plum);padding:9px 14px;border-radius:9px;font-weight:700}
+.planner-switch button.active{background:var(--plum);color:#fff;box-shadow:0 3px 9px #67465e33}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 18px}
+.calendar-head h2{margin:0}
+.calendar-nav{display:flex;align-items:center;gap:8px}
+.calendar-nav button{border:0;background:var(--lavender);color:var(--plum);border-radius:9px;padding:9px 12px;font-weight:700}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-weekday{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:7px 0}
+.calendar-day{border:1px solid var(--line);background:#fffdfb;border-radius:11px;min-height:78px;padding:8px 6px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:.15s}
+.calendar-day:hover{border-color:var(--mauve);background:#fbf1f4}
+.calendar-day.outside{opacity:.38;background:#f7f2f3}
+.calendar-day.selected{border:2px solid var(--plum);background:#f4e8ef;padding:7px 5px}
+.calendar-day.today .day-number{background:var(--plum);color:#fff;border-radius:50%;width:25px;height:25px;display:grid;place-items:center}
+.day-number{font-size:13px;font-weight:700;width:25px;height:25px;display:grid;place-items:center}
+.calendar-dots{display:flex;flex-wrap:wrap;gap:4px}
+.calendar-dot{width:7px;height:7px;border-radius:50%;background:#b47d98}
+.calendar-dot.habit{background:#c6a16f}
+.calendar-dot.done{background:#739b80}
+.calendar-count{font-size:10px;color:var(--muted)}
+.planner-selected{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+.planner-selected h3{margin-bottom:4px}
+.planner-empty{padding:18px;text-align:center;color:var(--muted);background:#fbf5f6;border-radius:12px}
+@media(max-width:600px){.calendar-grid{gap:3px}.calendar-day{min-height:58px;padding:5px 3px;border-radius:8px}.calendar-day.selected{padding:4px 2px}.calendar-count{font-size:9px}.calendar-weekday{font-size:10px}.planner-switch button{padding:8px 10px;font-size:12px}}
+
 </style>
 </head>
 
@@ -1324,50 +1352,89 @@ function taskHTML(t) {
   </div>`;
 }
 
-function plannerPage() {
-  const scheduled=Array.from({length:14},(_,i)=>{
-    const d=new Date(today()+"T12:00:00");
-    d.setDate(d.getDate()+i);
-    return dateISO(d);
-  }).flatMap(d=>scheduledHabitTasks(d));
+let plannerView="calendar",plannerSelectedDate=today(),plannerMonthOffset=0;
 
-  const combined=[
-    ...data.tasks.map(t=>({...t,kind:"task"})),
-    ...scheduled.map(t=>({...t,kind:"habit"}))
-  ].sort((a,b)=>a.date.localeCompare(b.date));
+function plannerItemsForDate(date) {
+  const manual=data.tasks.filter(t=>t.date===date).map(t=>({...t,kind:"task"}));
+  const habits=scheduledHabitTasks(date).map(t=>({...t,kind:"habit"}));
+  return [...manual,...habits];
+}
 
-  return `<div class="grid">
-    ${cardForm("Add a task",
-      field("Task","title","text","What needs doing?")+
-      field("Date","date","date","",today()),
-      "addTask")}
-
-    <div class="card s8">
-      <h2>Your tasks & habits</h2>
-      <p class="sub">Your recurring habits appear here on their scheduled dates. Tick them here or in the habit tracker.</p>
-      ${combined.length?combined.map(t=>`
-        <div class="item">
-          <div class="item-main">
-            <b>${escapeHTML(t.title)}</b>
-            <small>${dateText(t.date)} ${t.kind==="habit"?"· Habit":""}</small>
-          </div>
-          <div class="item-actions">
-            <input style="width:auto" type="checkbox" ${t.done?"checked":""}
-              onchange="${t.kind==="habit"?`toggleHabit('${t.habitId}','${t.date}')`:`toggleTask('${t.id}')`}">
-            ${t.kind==="task"?`<button class="danger" onclick="removeItem('tasks','${t.id}')">×</button>`:""}
-          </div>
-        </div>`).join(""):`
-        <div class="empty">Your planner is waiting for its first task or habit.</div>`}
+function plannerTaskRows(items) {
+  if(!items.length) return `<div class="planner-empty">Nothing planned for this day yet. Add a task or let a habit fill the day ♡</div>`;
+  return items.map(t=>`<div class="item">
+    <div class="item-main">
+      <b style="${t.done?"text-decoration:line-through;opacity:.65":""}">${escapeHTML(t.title)}</b>
+      <small>${t.kind==="habit"?"Habit":"Task"}${t.done?" · Completed":""}</small>
     </div>
+    <div class="item-actions">
+      <input aria-label="Mark ${escapeHTML(t.title)} complete" style="width:auto" type="checkbox" ${t.done?"checked":""}
+        onchange="${t.kind==="habit"?`toggleHabit('${t.habitId}','${t.date}')`:`toggleTask('${t.id}')`}">
+      ${t.kind==="task"?`<button class="danger" onclick="removeItem('tasks','${t.id}')">×</button>`:""}
+    </div>
+  </div>`).join("");
+}
 
-    <div class="card s12">
-      <h2>Weekly intention</h2>
-      <textarea id="weekly" placeholder="This week, I want to...">${escapeHTML(localStorage.getItem("meadow_weekly")||"")}</textarea>
-      <button class="primary" style="margin-top:10px"
-        onclick="localStorage.setItem('meadow_weekly',document.getElementById('weekly').value);alert('Saved ♡')">Save intention</button>
+function plannerCalendarHTML() {
+  const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+plannerMonthOffset);
+  const year=base.getFullYear(),month=base.getMonth();
+  const first=new Date(year,month,1,12),offset=(first.getDay()+6)%7;
+  const start=new Date(year,month,1-offset,12);
+  const monthLabel=base.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  const cells=Array.from({length:42},(_,i)=>{
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const iso=dateISO(d),items=plannerItemsForDate(iso),inMonth=d.getMonth()===month;
+    const dots=items.slice(0,4).map(t=>`<span class="calendar-dot ${t.kind==="habit"?"habit":""} ${t.done?"done":""}"></span>`).join("");
+    return `<button class="calendar-day ${inMonth?"":"outside"} ${iso===plannerSelectedDate?"selected":""} ${iso===today()?"today":""}" onclick="selectPlannerDate('${iso}')" aria-label="${dateText(iso)}, ${items.length} activities">
+      <span class="day-number">${d.getDate()}</span><span class="calendar-dots">${dots}</span>
+      ${items.length?`<span class="calendar-count">${items.length} ${items.length===1?"item":"items"}</span>`:""}
+    </button>`;
+  }).join("");
+  return `<div class="card s12">
+    <div class="calendar-head">
+      <div class="calendar-nav"><button onclick="changePlannerMonth(-1)" aria-label="Previous month">‹</button><button onclick="changePlannerMonth(1)" aria-label="Next month">›</button></div>
+      <h2>${monthLabel}</h2><button class="secondary" onclick="plannerGoToday()">Today</button>
+    </div>
+    <div class="calendar-grid">
+      ${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="calendar-weekday">${d}</div>`).join("")}
+      ${cells}
+    </div>
+    <div class="planner-selected"><h3>${dateText(plannerSelectedDate)}</h3>
+      <p class="sub">Select any date to see its tasks and scheduled habits.</p>
+      ${plannerTaskRows(plannerItemsForDate(plannerSelectedDate))}
     </div>
   </div>`;
 }
+
+function plannerPage() {
+  const scheduled=Array.from({length:14},(_,i)=>{const d=new Date(today()+"T12:00:00");d.setDate(d.getDate()+i);return dateISO(d);}).flatMap(d=>scheduledHabitTasks(d));
+  const combined=[...data.tasks.map(t=>({...t,kind:"task"})),...scheduled.map(t=>({...t,kind:"habit"}))].sort((a,b)=>a.date.localeCompare(b.date));
+  const listView=`<div class="card s8"><h2>Your tasks & habits</h2>
+    <p class="sub">Your recurring habits appear here on their scheduled dates. Tick them here or in the habit tracker.</p>
+    ${combined.length?combined.map(t=>`<div class="item">
+      <div class="item-main"><b>${escapeHTML(t.title)}</b><small>${dateText(t.date)} ${t.kind==="habit"?"· Habit":""}</small></div>
+      <div class="item-actions"><input aria-label="Mark ${escapeHTML(t.title)} complete" style="width:auto" type="checkbox" ${t.done?"checked":""} onchange="${t.kind==="habit"?`toggleHabit('${t.habitId}','${t.date}')`:`toggleTask('${t.id}')`}">
+      ${t.kind==="task"?`<button class="danger" onclick="removeItem('tasks','${t.id}')">×</button>`:""}</div>
+    </div>`).join(""):`<div class="empty">Your planner is waiting for its first task or habit.</div>`}
+  </div>`;
+  return `<div class="grid">
+    <div class="card s12"><div class="planner-toolbar">
+      <div><h2 style="margin:0">Plan your days</h2><p class="sub" style="margin:5px 0 0">One planner, two ways to see everything.</p></div>
+      <div class="planner-switch"><button class="${plannerView==="calendar"?"active":""}" onclick="setPlannerView('calendar')">▦ Calendar</button><button class="${plannerView==="list"?"active":""}" onclick="setPlannerView('list')">☷ List</button></div>
+    </div></div>
+    ${cardForm("Add a task",field("Task","title","text","What needs doing?")+field("Date","date","date","",plannerSelectedDate||today()),"addTask")}
+    ${plannerView==="calendar"?plannerCalendarHTML():listView}
+    <div class="card s12"><h2>Weekly intention</h2>
+      <textarea id="weekly" placeholder="This week, I want to...">${escapeHTML(localStorage.getItem("meadow_weekly")||"")}</textarea>
+      <button class="primary" style="margin-top:10px" onclick="localStorage.setItem('meadow_weekly',document.getElementById('weekly').value);alert('Saved ♡')">Save intention</button>
+    </div>
+  </div>`;
+}
+
+function setPlannerView(view){plannerView=view;render();}
+function selectPlannerDate(date){plannerSelectedDate=date;const d=new Date(date+"T12:00:00"),m=new Date();plannerMonthOffset=(d.getFullYear()-m.getFullYear())*12+d.getMonth()-m.getMonth();render();}
+function changePlannerMonth(amount){plannerMonthOffset+=amount;const now=new Date();now.setDate(1);now.setMonth(now.getMonth()+plannerMonthOffset);const selected=new Date(plannerSelectedDate+"T12:00:00");if(selected.getMonth()!==now.getMonth()||selected.getFullYear()!==now.getFullYear())plannerSelectedDate=dateISO(new Date(now.getFullYear(),now.getMonth(),1,12));render();}
+function plannerGoToday(){plannerMonthOffset=0;plannerSelectedDate=today();render();}
 
 function addTask(button) {
   const f=button.closest("form");
